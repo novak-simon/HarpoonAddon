@@ -14,10 +14,10 @@
     "entityTypeResourceCount": 14,
     "behaviorPackAnimationCount": 0,
     "behaviorPackAnimationControllerCount": 0,
-    "overallSize": 523486,
+    "overallSize": 511237,
     "fileCounts": 191,
     "folderCounts": 50,
-    "contentSize": 130517,
+    "contentSize": 131596,
     "contentFileCounts": 153,
     "contentFolderCounts": 31,
     "fileCount": 191,
@@ -160,9 +160,9 @@
       "entityType.defaultComponents": {
         "minecraftCollisionBox": 28,
         "minecraftPhysics": 28,
+        "minecraftDamageSensor": 28,
         "minecraftInteract": 14,
-        "minecraftProjectile": 14,
-        "minecraftDamageSensor": 14
+        "minecraftProjectile": 14
       },
       "itemType.components": {
         "minecraftDisplayName": 14,
@@ -217,17 +217,17 @@
       },
       "typeScript.size": {
         "instanceCount": 7,
-        "total": 13380,
-        "max": 5657,
+        "total": 14001,
+        "max": 5879,
         "min": 746,
-        "average": 1911
+        "average": 2000
       },
       "typeScript.lines": {
         "instanceCount": 7,
-        "total": 422,
-        "max": 171,
+        "total": 444,
+        "max": 176,
         "min": 19,
-        "average": 60
+        "average": 63
       },
       "resourcePackManifest.size": {
         "instanceCount": 1,
@@ -539,10 +539,10 @@
       },
       "unknown.size": {
         "instanceCount": 1,
-        "total": 3517,
-        "max": 3517,
-        "min": 3517,
-        "average": 3517
+        "total": 3487,
+        "max": 3487,
+        "min": 3487,
+        "average": 3487
       },
       "unknown.lines": {
         "instanceCount": 1,
@@ -985,8 +985,8 @@
     "internalProcessingErrorSummary": "",
     "warningSummary": "",
     "testFailSummary": "",
-    "infoGenerationTime": 953,
-    "endToEndGenerationTime": 1136,
+    "infoGenerationTime": 1167,
+    "endToEndGenerationTime": 1394,
     "reds": 24115,
     "summary": {
       "BASEGAMEVER": {
@@ -2650,6 +2650,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftInteract": 1
         }
       }
@@ -2663,6 +2664,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftInteract": 1
         }
       }
@@ -2676,6 +2678,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftInteract": 1
         }
       }
@@ -2689,6 +2692,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftInteract": 1
         }
       }
@@ -2702,6 +2706,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftInteract": 1
         }
       }
@@ -2715,6 +2720,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftInteract": 1
         }
       }
@@ -2728,6 +2734,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftInteract": 1
         }
       }
@@ -2741,6 +2748,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftProjectile": 1
         }
       }
@@ -2754,6 +2762,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftProjectile": 1
         }
       }
@@ -2767,6 +2776,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftProjectile": 1
         }
       }
@@ -2780,6 +2790,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftProjectile": 1
         }
       }
@@ -2793,6 +2804,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftProjectile": 1
         }
       }
@@ -2806,6 +2818,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftProjectile": 1
         }
       }
@@ -2819,6 +2832,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftProjectile": 1
         }
       }
@@ -3392,17 +3406,17 @@
       "fs": {
         "size": {
           "instanceCount": 7,
-          "total": 13380,
-          "max": 5657,
+          "total": 14001,
+          "max": 5879,
           "min": 746,
-          "average": 1911
+          "average": 2000
         },
         "lines": {
           "instanceCount": 7,
-          "total": 422,
-          "max": 171,
+          "total": 444,
+          "max": 176,
           "min": 19,
-          "average": 60
+          "average": 63
         }
       }
     },
@@ -3892,10 +3906,10 @@
       "fs": {
         "size": {
           "instanceCount": 1,
-          "total": 3517,
-          "max": 3517,
-          "min": 3517,
-          "average": 3517
+          "total": 3487,
+          "max": 3487,
+          "min": 3487,
+          "average": 3487
         },
         "lines": {
           "instanceCount": 1,
@@ -3967,7 +3981,7 @@
       "gId": "PACK",
       "gIx": 106,
       "p": "/behavior_packs/novaksim_ha/manifest.json",
-      "d": "2f86287a-6619-41d6-a0ab-6b574236053f|1.0.22"
+      "d": "2f86287a-6619-41d6-a0ab-6b574236053f|1.0.23"
     },
     {
       "iTp": 2,
@@ -4043,7 +4057,7 @@
       "gId": "PACK",
       "gIx": 116,
       "p": "/resource_packs/novaksim_ha/manifest.json",
-      "d": "84ab5bbc-e3b0-4245-8f5e-428a4d2b5cf3|1.0.22"
+      "d": "84ab5bbc-e3b0-4245-8f5e-428a4d2b5cf3|1.0.23"
     },
     {
       "iTp": 2,
@@ -4082,7 +4096,7 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 101,
-      "d": 523486
+      "d": 511237
     },
     {
       "iTp": 7,
@@ -4100,7 +4114,7 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 104,
-      "d": 130517
+      "d": 131596
     },
     {
       "iTp": 7,

@@ -9,7 +9,8 @@ var harpoonConfig = {
     airInertia: 0.99,
     liquidInertia: 0.8,
     spawnOffset: 0.55,
-    maxFlightTicks: 120
+    maxFlightTicks: 120,
+    anchorSurfaceOffset: 1 / 16
   },
   pull: {
     acceleration: 0.09,
@@ -125,6 +126,7 @@ function distance(a, b) {
 }
 
 // ct:/harpoon/Projectile.ts
+import { Direction } from "@minecraft/server";
 function launchHarpoon(player, projectileEntityId) {
   const direction = normalize(player.getViewDirection());
   const spawnLocation = add(player.getHeadLocation(), scale(direction, harpoonConfig.projectile.spawnOffset));
@@ -163,6 +165,24 @@ function orientHarpoon(projectile) {
     x: -Math.atan2(velocity.y, horizontalSpeed) * degrees,
     y: Math.atan2(-velocity.x, velocity.z) * degrees
   });
+}
+function getBlockFaceNormal(face) {
+  switch (face) {
+    case Direction.Down:
+      return { x: 0, y: -1, z: 0 };
+    case Direction.East:
+      return { x: 1, y: 0, z: 0 };
+    case Direction.North:
+      return { x: 0, y: 0, z: 1 };
+    case Direction.South:
+      return { x: 0, y: 0, z: -1 };
+    case Direction.Up:
+      return { x: 0, y: 1, z: 0 };
+    case Direction.West:
+      return { x: -1, y: 0, z: 0 };
+    default:
+      throw new Error(`Unsupported block face: ${face}.`);
+  }
 }
 
 // ct:/harpoon/PullMechanic.ts
@@ -261,7 +281,12 @@ var HarpoonManager = class {
       this.removeProjectile(event.projectile);
       return;
     }
-    const location = { ...event.location };
+    const blockHit = event.getBlockHit();
+    const surfaceLocation = add(blockHit.block.location, blockHit.faceLocation);
+    const location = add(
+      surfaceLocation,
+      scale(getBlockFaceNormal(blockHit.face), harpoonConfig.projectile.anchorSurfaceOffset)
+    );
     const rotation = event.projectile.getRotation();
     this.removeProjectile(event.projectile);
     this.projectileOwners.delete(event.projectile.id);
