@@ -25,9 +25,9 @@ npx --yes @minecraft/creator-tools@0.23.1 export addon -i . -o .\dist\packages
 
 ## Prototype controls
 
-- Use the harpoon to throw it in the direction you are looking.
-- After it attaches to a block, use the harpoon again to start the winch.
-- Use it once more while being pulled to cancel and retrieve it.
+- Right-click/use the harpoon to throw it in the direction you are looking.
+- After it attaches to a block, left-click/attack while holding a harpoon to start the winch.
+- Right-click/use again to cancel the pull or retrieve an attached harpoon.
 - The harpoon remains in your inventory after use.
 - A successful throw consumes one durability point on variants that have durability configured (currently Diamond and Netherite).
 - While winching, movement is guided directly toward the anchor; the script clears current velocity and applies a gravity-compensating pull. The stable API cannot disable player gravity itself.

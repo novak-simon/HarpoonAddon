@@ -50,7 +50,7 @@ export class HarpoonManager {
   private readonly activeHarpoons = new Map<string, ActiveHarpoon>();
   private readonly projectileOwners = new Map<string, string>();
 
-  handleUse(player: Player, variant: HarpoonVariant, selectedSlotIndex: number): void {
+  handleRightClick(player: Player, variant: HarpoonVariant, selectedSlotIndex: number): void {
     const active = this.activeHarpoons.get(player.id);
 
     if (!active) {
@@ -59,14 +59,20 @@ export class HarpoonManager {
       return;
     }
 
-    if (active.phase === "ATTACHED") {
+    if (active.phase === "ATTACHED" || active.phase === "PULLING") {
+      this.finish(player.id, active);
+    }
+  }
+
+  handleLeftClick(player: Player): void {
+    const active = this.activeHarpoons.get(player.id);
+
+    if (active?.phase === "ATTACHED") {
       this.activeHarpoons.set(player.id, {
         ...active,
         phase: "PULLING",
         startedAtTick: system.currentTick,
       });
-    } else if (active.phase === "PULLING") {
-      this.finish(player.id, active);
     }
   }
 

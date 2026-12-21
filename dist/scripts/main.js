@@ -1,5 +1,5 @@
 // ct:/main.ts
-import { system as system2, world } from "@minecraft/server";
+import { EntitySwingSource, system as system2, world } from "@minecraft/server";
 
 // ct:/config.ts
 var harpoonConfig = {
@@ -230,21 +230,25 @@ function renderRope(dimension, start, end) {
 var HarpoonManager = class {
   activeHarpoons = /* @__PURE__ */ new Map();
   projectileOwners = /* @__PURE__ */ new Map();
-  handleUse(player, variant, selectedSlotIndex) {
+  handleRightClick(player, variant, selectedSlotIndex) {
     const active = this.activeHarpoons.get(player.id);
     if (!active) {
       this.throwHarpoon(player, variant);
       this.damageItemOnThrow(player, variant.itemId, selectedSlotIndex);
       return;
     }
-    if (active.phase === "ATTACHED") {
+    if (active.phase === "ATTACHED" || active.phase === "PULLING") {
+      this.finish(player.id, active);
+    }
+  }
+  handleLeftClick(player) {
+    const active = this.activeHarpoons.get(player.id);
+    if (active?.phase === "ATTACHED") {
       this.activeHarpoons.set(player.id, {
         ...active,
         phase: "PULLING",
         startedAtTick: system.currentTick
       });
-    } else if (active.phase === "PULLING") {
-      this.finish(player.id, active);
     }
   }
   handleBlockHit(event) {
@@ -389,9 +393,18 @@ world.beforeEvents.itemUse.subscribe((event) => {
   const selectedSlotIndex = player.selectedSlotIndex;
   system2.run(() => {
     if (player.isValid) {
-      harpoonManager.handleUse(player, variant, selectedSlotIndex);
+      harpoonManager.handleRightClick(player, variant, selectedSlotIndex);
     }
   });
+});
+world.afterEvents.playerSwingStart.subscribe((event) => {
+  if (event.swingSource !== EntitySwingSource.Attack && event.swingSource !== EntitySwingSource.Mine) {
+    return;
+  }
+  const variant = getHarpoonVariant(event.heldItemStack?.typeId ?? "");
+  if (variant) {
+    harpoonManager.handleLeftClick(event.player);
+  }
 });
 world.afterEvents.projectileHitBlock.subscribe((event) => {
   harpoonManager.handleBlockHit(event);
