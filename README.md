@@ -44,7 +44,7 @@ npx --yes @minecraft/creator-tools@0.23.1 export addon -i . -o .\dist\packages
 | Stone | 14 blocks | 0.42 |
 | Wood | 6 blocks | 0.32 |
 
-Diamond, Iron, Gold, Copper, Stone, and Wooden Harpoons use the same shaped recipe: the material goes in the top-middle and middle-left/middle-right slots; String goes in the middle-middle and bottom-middle slots. Use Diamonds, Iron Ingots, Gold Ingots, Copper Ingots, Stone, and Oak Planks respectively. Upgrade a Diamond Harpoon to Netherite in a Smithing Table with a Netherite Upgrade Smithing Template and a Netherite Ingot. All variants currently share the vanilla trident icon and projectile appearance as placeholders.
+Diamond, Iron, Gold, Copper, Stone, and Wooden Harpoons use the same shaped recipe: the material goes in the top-middle and middle-left/middle-right slots; String goes in the middle-middle and bottom-middle slots. Use Diamonds, Iron Ingots, Gold Ingots, Copper Ingots, Cobblestone, and Oak Planks respectively. Upgrade a Diamond Harpoon to Netherite in a Smithing Table with a Netherite Upgrade Smithing Template and a Netherite Ingot. All variants currently share the vanilla trident icon and projectile appearance as placeholders.
 
 ## In-game testing
 

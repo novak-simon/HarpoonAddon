@@ -8,12 +8,12 @@
     "pattern": [" S ", "SXS", " X "],
     "unlock": [
       {
-        "item": "minecraft:stone"
+        "item": "minecraft:cobblestone"
       }
     ],
     "key": {
       "S": {
-        "item": "minecraft:stone"
+        "item": "minecraft:cobblestone"
       },
       "X": {
         "item": "minecraft:string"
