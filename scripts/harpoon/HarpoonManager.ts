@@ -1,5 +1,9 @@
 import {
+  EntityComponentTypes,
+  EntityInventoryComponent,
   Entity,
+  ItemComponentTypes,
+  ItemDurabilityComponent,
   Player,
   ProjectileHitBlockAfterEvent,
   ProjectileHitEntityAfterEvent,
@@ -8,8 +12,8 @@ import {
 } from "@minecraft/server";
 import { harpoonConfig } from "../config";
 import type { HarpoonVariant } from "../config";
-import { add, distance, scale } from "../utils/Vector3";
-import { createHarpoonAnchor, getHarpoonDirection, launchHarpoon, orientHarpoon } from "./Projectile";
+import { distance } from "../utils/Vector3";
+import { createHarpoonAnchor, launchHarpoon, orientHarpoon } from "./Projectile";
 import { applyPull } from "./PullMechanic";
 import { getRopeOrigin, renderRope } from "./RopeRenderer";
 
@@ -46,11 +50,12 @@ export class HarpoonManager {
   private readonly activeHarpoons = new Map<string, ActiveHarpoon>();
   private readonly projectileOwners = new Map<string, string>();
 
-  handleUse(player: Player, variant: HarpoonVariant): void {
+  handleUse(player: Player, variant: HarpoonVariant, selectedSlotIndex: number): void {
     const active = this.activeHarpoons.get(player.id);
 
     if (!active) {
       this.throwHarpoon(player, variant);
+      this.damageItemOnThrow(player, variant.itemId, selectedSlotIndex);
       return;
     }
 
@@ -82,11 +87,9 @@ export class HarpoonManager {
 
     const location = { ...event.location };
     const rotation = event.projectile.getRotation();
-    // The projectile model origin is its tip, so place that point just inside the hit block.
-    const anchorOrigin = add(location, scale(getHarpoonDirection(rotation), harpoonConfig.projectile.anchorTipInset));
     this.removeProjectile(event.projectile);
     this.projectileOwners.delete(event.projectile.id);
-    const anchor = createHarpoonAnchor(event.dimension, anchorOrigin, active.variant.anchorEntityId, rotation);
+    const anchor = createHarpoonAnchor(event.dimension, location, active.variant.anchorEntityId, rotation);
     this.activeHarpoons.set(ownerId, {
       phase: "ATTACHED",
       player: active.player,
@@ -181,6 +184,35 @@ export class HarpoonManager {
       startedAtTick: system.currentTick,
     });
     this.projectileOwners.set(projectile.id, player.id);
+  }
+
+  private damageItemOnThrow(player: Player, itemId: string, slotIndex: number): void {
+    const inventory = player.getComponent(EntityComponentTypes.Inventory) as EntityInventoryComponent | undefined;
+    const container = inventory?.container;
+
+    if (!container) {
+      throw new Error("Harpoon user inventory is unavailable.");
+    }
+
+    const itemStack = container.getItem(slotIndex);
+    if (!itemStack || itemStack.typeId !== itemId) {
+      return;
+    }
+
+    const durability = itemStack.getComponent(ItemComponentTypes.Durability) as ItemDurabilityComponent | undefined;
+
+    if (!durability || durability.unbreakable) {
+      return;
+    }
+
+    const nextDamage = durability.damage + 1;
+    if (nextDamage >= durability.maxDurability) {
+      container.setItem(slotIndex);
+      return;
+    }
+
+    durability.damage = nextDamage;
+    container.setItem(slotIndex, itemStack);
   }
 
   private finish(ownerId: string, active: ActiveHarpoon): void {

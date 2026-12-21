@@ -9,8 +9,7 @@ var harpoonConfig = {
     airInertia: 0.99,
     liquidInertia: 0.8,
     spawnOffset: 0.55,
-    maxFlightTicks: 120,
-    anchorTipInset: 0.08
+    maxFlightTicks: 120
   },
   pull: {
     acceleration: 0.09,
@@ -84,6 +83,8 @@ function getHarpoonVariant(itemId) {
 
 // ct:/harpoon/HarpoonManager.ts
 import {
+  EntityComponentTypes,
+  ItemComponentTypes,
   system
 } from "@minecraft/server";
 
@@ -163,17 +164,6 @@ function orientHarpoon(projectile) {
     y: Math.atan2(-velocity.x, velocity.z) * degrees
   });
 }
-function getHarpoonDirection(rotation) {
-  const radians = Math.PI / 180;
-  const pitch = rotation.x * radians;
-  const yaw = rotation.y * radians;
-  const horizontalScale = Math.cos(pitch);
-  return {
-    x: -Math.sin(yaw) * horizontalScale,
-    y: -Math.sin(pitch),
-    z: Math.cos(yaw) * horizontalScale
-  };
-}
 
 // ct:/harpoon/PullMechanic.ts
 function applyPull(player, target, elapsedTicks, maximumVelocity) {
@@ -240,10 +230,11 @@ function renderRope(dimension, start, end) {
 var HarpoonManager = class {
   activeHarpoons = /* @__PURE__ */ new Map();
   projectileOwners = /* @__PURE__ */ new Map();
-  handleUse(player, variant) {
+  handleUse(player, variant, selectedSlotIndex) {
     const active = this.activeHarpoons.get(player.id);
     if (!active) {
       this.throwHarpoon(player, variant);
+      this.damageItemOnThrow(player, variant.itemId, selectedSlotIndex);
       return;
     }
     if (active.phase === "ATTACHED") {
@@ -270,10 +261,9 @@ var HarpoonManager = class {
     }
     const location = { ...event.location };
     const rotation = event.projectile.getRotation();
-    const anchorOrigin = add(location, scale(getHarpoonDirection(rotation), harpoonConfig.projectile.anchorTipInset));
     this.removeProjectile(event.projectile);
     this.projectileOwners.delete(event.projectile.id);
-    const anchor = createHarpoonAnchor(event.dimension, anchorOrigin, active.variant.anchorEntityId, rotation);
+    const anchor = createHarpoonAnchor(event.dimension, location, active.variant.anchorEntityId, rotation);
     this.activeHarpoons.set(ownerId, {
       phase: "ATTACHED",
       player: active.player,
@@ -349,6 +339,28 @@ var HarpoonManager = class {
     });
     this.projectileOwners.set(projectile.id, player.id);
   }
+  damageItemOnThrow(player, itemId, slotIndex) {
+    const inventory = player.getComponent(EntityComponentTypes.Inventory);
+    const container = inventory?.container;
+    if (!container) {
+      throw new Error("Harpoon user inventory is unavailable.");
+    }
+    const itemStack = container.getItem(slotIndex);
+    if (!itemStack || itemStack.typeId !== itemId) {
+      return;
+    }
+    const durability = itemStack.getComponent(ItemComponentTypes.Durability);
+    if (!durability || durability.unbreakable) {
+      return;
+    }
+    const nextDamage = durability.damage + 1;
+    if (nextDamage >= durability.maxDurability) {
+      container.setItem(slotIndex);
+      return;
+    }
+    durability.damage = nextDamage;
+    container.setItem(slotIndex, itemStack);
+  }
   finish(ownerId, active) {
     if (active.phase === "FLYING") {
       this.projectileOwners.delete(active.projectile.id);
@@ -374,9 +386,10 @@ world.beforeEvents.itemUse.subscribe((event) => {
   }
   event.cancel = true;
   const player = event.source;
+  const selectedSlotIndex = player.selectedSlotIndex;
   system2.run(() => {
     if (player.isValid) {
-      harpoonManager.handleUse(player, variant);
+      harpoonManager.handleUse(player, variant, selectedSlotIndex);
     }
   });
 });

@@ -29,6 +29,7 @@ npx --yes @minecraft/creator-tools@0.23.1 export addon -i . -o .\dist\packages
 - After it attaches to a block, use the harpoon again to start the winch.
 - Use it once more while being pulled to cancel and retrieve it.
 - The harpoon remains in your inventory after use.
+- A successful throw consumes one durability point on variants that have durability configured (currently Diamond and Netherite).
 - While winching, movement is guided directly toward the anchor; the script clears current velocity and applies a gravity-compensating pull. The stable API cannot disable player gravity itself.
 - On arrival, the player receives a configurable forward-and-upward mantle impulse to help get onto the ledge.
 
@@ -49,6 +50,8 @@ Diamond, Iron, Gold, Copper, Stone, and Wooden Harpoons use the same shaped reci
 ## Models and textures
 
 The Blockbench export is `resource_packs/novaksim_ha/models/entity/harpoon.geo.json`. The held-item and in-flight geometry files are derived from it: `harpoon_item.geo.json` uses the 1.16 geometry format for hand-slot binding, with an animation that scales and offsets it for the hand; `harpoon_projectile.geo.json` puts the tip at the origin and aligns its long axis with the projectile's forward axis. If you re-export changed geometry from Blockbench, update those two derived files as well. Tier textures are in `textures/entity/`; hotbar icons are in `textures/items/`.
+
+The anchor tip is positioned at the projectile's reported block-hit location so it rests against the surface rather than being deliberately inset.
 
 Item names are localized in `resource_packs/novaksim_ha/texts/`: English is the fallback (`en_US`) and Czech names are used for `cs_CZ`.
 

@@ -4,7 +4,7 @@
                                     "description":  {
                                                         "identifier":  "novaksim_ha:harpoon_anchor_wood",
                                                         "materials":  {
-                                                                          "default": "entity_emissive_alpha"
+                                                                          "default": "entity_alphatest"
                                                                       },
                                                         "textures":  {
                                                                          "default":  "textures/entity/harpoon_wood"

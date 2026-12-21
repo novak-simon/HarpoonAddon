@@ -13,10 +13,11 @@ world.beforeEvents.itemUse.subscribe((event) => {
 
   event.cancel = true;
   const player = event.source;
+  const selectedSlotIndex = player.selectedSlotIndex;
 
   system.run(() => {
     if (player.isValid) {
-      harpoonManager.handleUse(player, variant);
+      harpoonManager.handleUse(player, variant, selectedSlotIndex);
     }
   });
 });
