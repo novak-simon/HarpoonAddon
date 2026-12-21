@@ -20,8 +20,8 @@ var harpoonConfig = {
     maximumVelocity: 0.72,
     stopDistance: 1.5,
     gravityCompensation: 0.08,
-    mantleForwardImpulse: 0.32,
-    mantleUpwardImpulse: 0.48,
+    mantleForwardImpulse: 0.55,
+    mantleUpwardImpulse: 0.72,
     playerAnchorHeight: 0.9
   },
   rope: {

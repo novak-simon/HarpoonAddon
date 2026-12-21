@@ -110,8 +110,8 @@
     "internalProcessingErrorSummary": "",
     "warningSummary": "",
     "testFailSummary": "",
-    "infoGenerationTime": 193,
-    "endToEndGenerationTime": 309,
+    "infoGenerationTime": 165,
+    "endToEndGenerationTime": 274,
     "summary": {
       "CADDONIREQ": {
         "1": {
