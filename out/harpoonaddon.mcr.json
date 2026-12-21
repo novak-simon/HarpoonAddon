@@ -14,10 +14,10 @@
     "entityTypeResourceCount": 14,
     "behaviorPackAnimationCount": 0,
     "behaviorPackAnimationControllerCount": 0,
-    "overallSize": 510580,
+    "overallSize": 510470,
     "fileCounts": 191,
     "folderCounts": 50,
-    "contentSize": 132193,
+    "contentSize": 132111,
     "contentFileCounts": 153,
     "contentFolderCounts": 31,
     "fileCount": 191,
@@ -224,10 +224,10 @@
       },
       "typeScript.lines": {
         "instanceCount": 7,
-        "total": 431,
-        "max": 179,
+        "total": 428,
+        "max": 176,
         "min": 19,
-        "average": 62
+        "average": 61
       },
       "resourcePackManifest.size": {
         "instanceCount": 1,
@@ -985,8 +985,8 @@
     "internalProcessingErrorSummary": "",
     "warningSummary": "",
     "testFailSummary": "",
-    "infoGenerationTime": 1055,
-    "endToEndGenerationTime": 1197,
+    "infoGenerationTime": 825,
+    "endToEndGenerationTime": 931,
     "reds": 24115,
     "summary": {
       "BASEGAMEVER": {
@@ -3413,10 +3413,10 @@
         },
         "lines": {
           "instanceCount": 7,
-          "total": 431,
-          "max": 179,
+          "total": 428,
+          "max": 176,
           "min": 19,
-          "average": 62
+          "average": 61
         }
       }
     },
@@ -4096,7 +4096,7 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 101,
-      "d": 510580
+      "d": 510470
     },
     {
       "iTp": 7,
@@ -4114,7 +4114,7 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 104,
-      "d": 132193
+      "d": 132111
     },
     {
       "iTp": 7,

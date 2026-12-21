@@ -6,7 +6,7 @@ export const harpoonConfig = {
     liquidInertia: 0.8,
     spawnOffset: 0.55,
     maxFlightTicks: 120,
-    anchorSurfaceOffset: 3 / 16,
+    anchorSurfaceOffset: 1 / 16,
   },
   pull: {
     acceleration: 0.09,
