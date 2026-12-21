@@ -15,11 +15,11 @@
     "entityTypeResourceCount": 0,
     "behaviorPackAnimationCount": 0,
     "behaviorPackAnimationControllerCount": 0,
-    "overallSize": 23731,
-    "fileCounts": 25,
+    "overallSize": 24098,
+    "fileCounts": 27,
     "folderCounts": 11,
-    "contentSize": 23731,
-    "contentFileCounts": 25,
+    "contentSize": 24098,
+    "contentFileCounts": 27,
     "contentFolderCounts": 9,
     "fileCount": 0,
     "minBehaviorPackMinEngineVersion": 0,
@@ -42,6 +42,7 @@
       "Icon",
       "Item type",
       "JavaScript",
+      "Language catalog",
       "Language translations",
       "Particle",
       "Recipe",
@@ -111,8 +112,8 @@
     "internalProcessingErrorSummary": "",
     "warningSummary": "",
     "testFailSummary": "",
-    "infoGenerationTime": 165,
-    "endToEndGenerationTime": 286,
+    "infoGenerationTime": 199,
+    "endToEndGenerationTime": 317,
     "summary": {
       "CADDONIREQ": {
         "1": {
@@ -251,13 +252,13 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 101,
-      "d": 23731
+      "d": 24098
     },
     {
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 102,
-      "d": 25
+      "d": 27
     },
     {
       "iTp": 7,
@@ -269,13 +270,13 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 104,
-      "d": 23731
+      "d": 24098
     },
     {
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 105,
-      "d": 25
+      "d": 27
     },
     {
       "iTp": 7,
