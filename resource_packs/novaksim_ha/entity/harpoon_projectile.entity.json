@@ -1,0 +1,20 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "novaksim_ha:harpoon_projectile",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/trident"
+      },
+      "geometry": {
+        "default": "geometry.trident"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

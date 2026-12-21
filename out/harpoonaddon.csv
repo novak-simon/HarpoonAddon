@@ -1,0 +1,11 @@
+Test,TestId,Type,Item,Message,Data,Path
+CADDONIREQ,1,"Test success","","Cooperative Add-On Item Requirements Generator completed successfully",,"",
+CADDONREQ,1,"Test success","","Cooperative Add-On Requirements completed successfully",,"",
+CADDONREQ,200,"Info","","Behavior pack manifest found.",,"/novaksim_ha_bp/manifest.json",
+MINENGINEVER,1,"Test success","","Min Engine Version completed successfully",,"",
+MINENGINEVER,605,"Info","","Behavior pack manifest min_engine_version",1,26,70,"/novaksim_ha_bp/manifest.json",
+MINENGINEVER,614,"Info","","Resource pack manifest format_version",1,26,70,"/novaksim_ha_rp/manifest.json",
+PACKSIZE,1,"Test success","","Pack Size Information completed successfully",,"",
+STRICT,1,"Test success","","Strict Platform completed successfully",,"",
+TEXTURE,1,"Test success","","Texture Validation completed successfully",,"",
+WORLDDATA,2,"Unknown","","No applicable items found for test World Data Validation (WORLDDATA)",,"",

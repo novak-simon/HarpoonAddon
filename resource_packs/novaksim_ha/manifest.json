@@ -1,0 +1,48 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Harpoon Add-on Resource Pack",
+    "description": "Resources for the Harpoon Add-on Prototype",
+    "uuid": "84ab5bbc-e3b0-4245-8f5e-428a4d2b5cf3",
+    "pack_scope": "world",
+    "version": [
+      1,
+      0,
+      6
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "description": "My Resource Pack",
+      "type": "resources",
+      "uuid": "f35122e1-aa72-4691-8301-260e30a4c10c",
+      "version": [
+        1,
+        0,
+        6
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2f86287a-6619-41d6-a0ab-6b574236053f",
+      "version": [
+        1,
+        0,
+        6
+      ]
+    }
+  ],
+  "metadata": {
+    "generated_with": {
+      "mctoolscli": [
+        "0.23.1"
+      ]
+    }
+  }
+}

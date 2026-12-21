@@ -1,0 +1,185 @@
+import {
+  Entity,
+  Player,
+  ProjectileHitBlockAfterEvent,
+  ProjectileHitEntityAfterEvent,
+  system,
+  Vector3,
+} from "@minecraft/server";
+import { harpoonConfig } from "../config";
+import { distance } from "../utils/Vector3";
+import { createHarpoonAnchor, launchHarpoon } from "./Projectile";
+import { applyPull } from "./PullMechanic";
+import { getRopeOrigin, renderRope } from "./RopeRenderer";
+
+type FlyingHarpoon = {
+  phase: "FLYING";
+  player: Player;
+  projectile: Entity;
+  launchLocation: Vector3;
+  dimensionId: string;
+  startedAtTick: number;
+};
+
+type HarpoonConnection = {
+  player: Player;
+  anchor: Entity;
+  location: Vector3;
+  dimensionId: string;
+};
+
+type AttachedHarpoon = HarpoonConnection & {
+  phase: "ATTACHED";
+};
+
+type PullingHarpoon = HarpoonConnection & {
+  phase: "PULLING";
+  startedAtTick: number;
+};
+
+type ActiveHarpoon = FlyingHarpoon | AttachedHarpoon | PullingHarpoon;
+
+export class HarpoonManager {
+  private readonly activeHarpoons = new Map<string, ActiveHarpoon>();
+  private readonly projectileOwners = new Map<string, string>();
+
+  handleUse(player: Player): void {
+    const active = this.activeHarpoons.get(player.id);
+
+    if (!active) {
+      this.throwHarpoon(player);
+      return;
+    }
+
+    if (active.phase === "ATTACHED") {
+      this.activeHarpoons.set(player.id, {
+        ...active,
+        phase: "PULLING",
+        startedAtTick: system.currentTick,
+      });
+    } else if (active.phase === "PULLING") {
+      this.finish(player.id, active);
+    }
+  }
+
+  handleBlockHit(event: ProjectileHitBlockAfterEvent): void {
+    const ownerId = this.projectileOwners.get(event.projectile.id);
+    const active = ownerId ? this.activeHarpoons.get(ownerId) : undefined;
+
+    if (!ownerId || !active || active.phase !== "FLYING" || active.projectile.id !== event.projectile.id) {
+      this.removeProjectile(event.projectile);
+      return;
+    }
+
+    if (!active.player.isValid || active.player.dimension.id !== event.dimension.id) {
+      this.finish(ownerId, active);
+      this.removeProjectile(event.projectile);
+      return;
+    }
+
+    const location = { ...event.location };
+    this.removeProjectile(event.projectile);
+    this.projectileOwners.delete(event.projectile.id);
+    const anchor = createHarpoonAnchor(event.dimension, location);
+    this.activeHarpoons.set(ownerId, {
+      phase: "ATTACHED",
+      player: active.player,
+      anchor,
+      location,
+      dimensionId: event.dimension.id,
+    });
+  }
+
+  handleEntityHit(event: ProjectileHitEntityAfterEvent): void {
+    const ownerId = this.projectileOwners.get(event.projectile.id);
+
+    if (ownerId) {
+      const active = this.activeHarpoons.get(ownerId);
+
+      if (active?.phase === "FLYING") {
+        this.activeHarpoons.delete(ownerId);
+      }
+
+      this.projectileOwners.delete(event.projectile.id);
+    }
+
+    this.removeProjectile(event.projectile);
+  }
+
+  handlePlayerDeath(entity: Entity): void {
+    if (entity.typeId !== "minecraft:player") {
+      return;
+    }
+
+    const active = this.activeHarpoons.get(entity.id);
+
+    if (active) {
+      this.finish(entity.id, active);
+    }
+  }
+
+  tick(): void {
+    for (const [ownerId, active] of this.activeHarpoons) {
+      if (!active.player.isValid || active.player.dimension.id !== active.dimensionId) {
+        this.finish(ownerId, active);
+        continue;
+      }
+
+      if (active.phase === "FLYING") {
+        const flightExpired = system.currentTick - active.startedAtTick > harpoonConfig.projectile.maxFlightTicks;
+        const rangeExceeded =
+          active.projectile.isValid &&
+          distance(active.launchLocation, active.projectile.location) > harpoonConfig.projectile.maxRange;
+
+        if (!active.projectile.isValid || flightExpired || rangeExceeded) {
+          this.finish(ownerId, active);
+        }
+      } else if (!active.anchor.isValid) {
+        this.activeHarpoons.delete(ownerId);
+      } else {
+        if (
+          active.phase === "PULLING" &&
+          applyPull(active.player, active.location, system.currentTick - active.startedAtTick + 1)
+        ) {
+          this.finish(ownerId, active);
+          continue;
+        }
+
+        if (system.currentTick % harpoonConfig.rope.updateIntervalTicks === 0) {
+          renderRope(active.player.dimension, getRopeOrigin(active.player), active.location);
+        }
+      }
+    }
+  }
+
+  private throwHarpoon(player: Player): void {
+    const projectile = launchHarpoon(player);
+
+    this.activeHarpoons.set(player.id, {
+      phase: "FLYING",
+      player,
+      projectile,
+      launchLocation: { ...projectile.location },
+      dimensionId: player.dimension.id,
+      startedAtTick: system.currentTick,
+    });
+    this.projectileOwners.set(projectile.id, player.id);
+  }
+
+  private finish(ownerId: string, active: ActiveHarpoon): void {
+    if (active.phase === "FLYING") {
+      this.projectileOwners.delete(active.projectile.id);
+      this.removeProjectile(active.projectile);
+    } else if (active.anchor.isValid) {
+      active.anchor.remove();
+    }
+
+    this.activeHarpoons.delete(ownerId);
+  }
+
+  private removeProjectile(projectile: Entity): void {
+    if (projectile.isValid) {
+      projectile.remove();
+    }
+  }
+}

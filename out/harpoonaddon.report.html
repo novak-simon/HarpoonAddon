@@ -1,0 +1,240 @@
+<html><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-5ef403327578774e280f2897bfae9eab'; style-src 'nonce-5ef403327578774e280f2897bfae9eab'; base-uri 'none'; form-action 'none'">
+<script nonce="5ef403327578774e280f2897bfae9eab">
+const _reportObjects = [];
+
+function _addReportJson(data) {
+  _reportObjects.push(data);
+}
+
+_addReportJson({"info":{"capabilities":["behaviorPack","resourcePack","scripting"],"behaviorPackManifestCount":0,"unknownJsonCount":0,"entityTypeManifestCount":0,"itemTypeManifestCount":0,"blockTypeManifestCount":0,"resourcePackManifestCount":0,"worldCount":0,"entityTypeResourceCount":0,"behaviorPackAnimationCount":0,"behaviorPackAnimationControllerCount":0,"overallSize":16635,"fileCounts":12,"folderCounts":10,"contentSize":16635,"contentFileCounts":12,"contentFolderCounts":8,"fileCount":0,"minBehaviorPackMinEngineVersion":0,"minResourcePackMinEngineVersion":0,"subpackCount":0,"entityTypeComponents":[],"blockTypeComponents":[],"itemTypeComponents":[],"biomeBehaviorTypeComponents":[],"biomeClientTypeComponents":[],"particleEmitterTypeComponents":[],"particleTypeComponents":[],"apisUsed":[],"mctoolsVersion":10023001,"itemTypes":["Behavior pack folder","Behavior pack manifest","Entity type","Entity type visuals/audio","Icon","Item type","JavaScript","Language translations","Particle","Resource pack folder","Resource pack manifest"],"completeVanillaCopy":0,"partialVanillaCopy":0,"animationCount":0,"textureCount":0,"textureTexelSize":0,"vanillaGameTextureCoverage":0,"vanillaGameTextureCount":0,"minimumSupportablePerformanceTier":0,"invalidCommandSyntaxCount":0,"linesWithSlashCount":0,"multipleSoundsManifests":0,"soundsDefinitionManifestFormatIsValid":0,"soundsDefinitionManifestIsNotValidJson":0,"experimentalFlagIsOrWasTrue":0,"levelDatNotFound":0,"worldNotFound":0,"deprecatedBlockOverride":0,"deprecatedTerrainTexture":0,"deprecatedTexture":0,"restrictedPolyMeshFound":0,"jsonParseError":0,"invalidManifestJson":0,"missingResourcePackDependencies":0,"internalProcessingErrors":0,"invalidWorldPackReferencesJson":0,"missingWorldPackReferencesFile":0,"invalidPackIds":0,"missingManifestVersion":0,"invalidManifestVersion":0,"packReferencesNotFound":0,"minBaseGameVersion":0,"chunkCount":0,"subchunkLessChunkCount":0,"completedWorldDataProcessing":true,"worldLoadErrors":0,"commands":[],"featureSets":{"textures.entityResourceCount":{"count":2},"textures.textureReferences":{"count":2},"textures.entityReferences":{"count":2},"textures.uniqueParticleTextureVanillaPaths":{"count":1},"textures.uniqueEntityTextureVanillaPaths":{"count":1}},"errorCount":0,"internalProcessingErrorCount":0,"warningCount":0,"testSuccessCount":6,"testFailCount":0,"testNotApplicableCount":1,"errorSummary":"","internalProcessingErrorSummary":"","warningSummary":"","testFailSummary":"","infoGenerationTime":183,"endToEndGenerationTime":304,"summary":{"CADDONIREQ":{"1":{"title":"Coop Item Naming","defaultMessage":"Cooperative Add-On Item Requirements Generator completed successfully","testCompleteSuccesses":1}},"CADDONREQ":{"1":{"title":"Coop Add-On Requirements","defaultMessage":"Cooperative Add-On Requirements completed successfully","testCompleteSuccesses":1},"200":{"defaultMessage":"Behavior pack manifest found."}},"MINENGINEVER":{"1":{"title":"Min Engine Version","defaultMessage":"Min Engine Version completed successfully","testCompleteSuccesses":1},"605":{"title":"605","defaultMessage":"Behavior pack manifest min_engine_version"},"614":{"title":"614","defaultMessage":"Resource pack manifest format_version"}},"PACKSIZE":{"1":{"title":"Pack Size","defaultMessage":"Pack Size Information completed successfully","testCompleteSuccesses":1},"101":{"title":"Total Size","defaultMessage":"Overall Size"},"102":{"title":"File Count"},"103":{"title":"Folder Count"},"104":{"title":"Content Size"},"105":{"title":"Content Files","defaultMessage":"Content File Count"},"106":{"title":"Content Folders","defaultMessage":"Content Folder Count"}},"STRICT":{"1":{"title":"Platform Validation","defaultMessage":"Strict Platform completed successfully","testCompleteSuccesses":1}},"TEXTURE":{"1":{"title":"Texture Validation","defaultMessage":"Texture Validation completed successfully","testCompleteSuccesses":1},"101":{"title":"Textures"}},"WORLDDATA":{"2":{"defaultMessage":"No applicable items found for test World Data Validation (WORLDDATA)"}}}},"items":[{"iTp":1,"gId":"CADDONIREQ","gIx":1},{"iTp":1,"gId":"CADDONREQ","gIx":1},{"iTp":2,"gId":"CADDONREQ","gIx":200,"p":"/novaksim_ha_bp/manifest.json"},{"iTp":1,"gId":"MINENGINEVER","gIx":1},{"iTp":2,"gId":"MINENGINEVER","gIx":605,"p":"/novaksim_ha_bp/manifest.json","d":[1,26,70]},{"iTp":2,"gId":"MINENGINEVER","gIx":614,"p":"/novaksim_ha_rp/manifest.json","d":[1,26,70]},{"iTp":1,"gId":"PACKSIZE","gIx":1},{"iTp":7,"gId":"PACKSIZE","gIx":101,"d":16635},{"iTp":7,"gId":"PACKSIZE","gIx":102,"d":12},{"iTp":7,"gId":"PACKSIZE","gIx":103,"d":10},{"iTp":7,"gId":"PACKSIZE","gIx":104,"d":16635},{"iTp":7,"gId":"PACKSIZE","gIx":105,"d":12},{"iTp":7,"gId":"PACKSIZE","gIx":106,"d":8},{"iTp":1,"gId":"STRICT","gIx":1},{"iTp":1,"gId":"TEXTURE","gIx":1},{"iTp":7,"gId":"TEXTURE","gIx":101,"fs":{"entityResourceCount":{"count":2},"textureReferences":{"count":2},"entityReferences":{"count":2},"uniqueParticleTextureVanillaPaths":{"count":1},"uniqueEntityTextureVanillaPaths":{"count":1}}},{"iTp":8,"gId":"WORLDDATA","gIx":2}],"generatorName":"Minecraft Creator Tools","suite":2,"generatorVersion":"0.23.1","sourceName":"HarpoonAddon.mcaddon","sourcePath":"/"});
+</script><script nonce="5ef403327578774e280f2897bfae9eab">
+
+    function getDataName(name) {
+      if (typeof name === "boolean" || typeof name === "number") {
+        return name.toString();
+      }
+    
+      let retVal = "";
+    
+      for (let i = 0; i < name.length; i++) {
+        if (i === 0) {
+          retVal += name[i].toUpperCase();
+        } else {
+          if (name[i] >= "A" && name[i] <= "Z") {
+            retVal += " ";
+          }
+          retVal += name[i];
+        }
+      }
+      return retVal;
+    }
+    
+    function getDataSummary(data) {
+      if (data) {
+        return data;
+      }
+      
+      if (typeof data === "number" || typeof data === "boolean") {
+        return data.toString();
+      }
+      
+      if (typeof data === "object") {
+        return JSON.stringify(data);
+      }
+    
+      return "(not defined)";
+    }  
+    
+    function getEmptySummary(data) {
+    
+      if (typeof data === "object") {
+        return JSON.stringify(data);
+      }
+      
+      if (typeof data === "number" || typeof data === "boolean") {
+        return data.toString();
+      }
+    
+      if (data) {
+        return data;
+      }
+      
+      return "";
+    }  
+
+    function getEffectiveMessage(reportObj, item) {
+      if (item.m !== undefined) {
+        return item.m;
+      }
+
+      if (reportObj.info === undefined || reportObj.info.summary === undefined) {
+        return undefined;
+      }
+
+      let gen = reportObj.info.summary[item.gId];
+
+      if (gen === undefined) {
+        return undefined;
+      }
+
+      let genI = gen[item.gIx];
+ 
+      if (genI === undefined) {
+        return undefined;
+      }
+
+      return genI.defaultMessage;
+    }	    
+    
+    // The report is built with DOM APIs rather than document.write:
+    // document.write evaluates its argument as HTML, so report-supplied
+    // strings (messages, paths, data) would be interpreted as markup.
+    // textContent renders them verbatim.
+    function appendElement(parent, tag, text, className) {
+      const el = document.createElement(tag);
+
+      if (className) {
+        el.className = className;
+      }
+
+      el.textContent = text;
+      parent.appendChild(el);
+      return el;
+    }
+
+    function appendSummaryRow(table, keyText, valueText) {
+      const row = document.createElement("tr");
+      appendElement(row, "td", keyText, "summary-key items-cell");
+      appendElement(row, "td", valueText, "summary-value items-cell");
+      table.appendChild(row);
+    }
+
+    function generateReports() {
+      for (let i=0; i<_reportObjects.length; i++) {
+        appendElement(document.body, "h1", _reportObjects[i].sourceName);
+        appendElement(document.body, "h3", "Summary");
+
+        const table = document.createElement("table");
+        table.className = "summary-table";
+
+        const headerRow = document.createElement("tr");
+        appendElement(headerRow, "th", "Measure");
+        appendElement(headerRow, "th", "Value");
+        table.appendChild(headerRow);
+
+        const info = _reportObjects[i].info;
+
+        if (info) {
+          for (const key in info) {
+            const val = info[key];
+
+            if (key !== 'featureSets' && key !== 'defaultIcon' && key !== 'summary') {
+              appendSummaryRow(table, getDataName(key), getDataSummary(val));
+            }
+          }
+
+          if (info["featureSets"]) {
+            for (const featureName in info.featureSets) {
+              const feature = info.featureSets[featureName];
+
+              for (const measureName in feature) {
+                appendSummaryRow(table, featureName + " " + measureName, getDataSummary(feature[measureName]));
+              }
+            }
+          }
+        }
+        document.body.appendChild(table);
+      }
+
+      for (let i=0; i<_reportObjects.length; i++) {
+        appendElement(document.body, "h3", "Items");
+
+        const table = document.createElement("table");
+        table.className = "items-table";
+
+        const headerRow = document.createElement("tr");
+        for (const title of ["Type", "Test Category", "Category Id", "Message", "Data", "Path"]) {
+          appendElement(headerRow, "th", title);
+        }
+        table.appendChild(headerRow);
+
+        const items = _reportObjects[i].items;
+
+        if (items && items.length) {
+          for (const item of items) {
+            if (item.itemType !== 2) {
+              const row = document.createElement("tr");
+              appendElement(row, "td", getDescriptionForItemType(item.iTp), "items-type items-cell");
+              appendElement(row, "td", item.gId, "items-generator items-cell");
+              appendElement(row, "td", item.gIx, "items-generatorIndex items-cell");
+              appendElement(row, "td", getEmptySummary(getEffectiveMessage(_reportObjects[i], item)), "items-message items-cell");
+              appendElement(row, "td", getEmptySummary(item.d), "items-data items-cell");
+              appendElement(row, "td", getEmptySummary(item.p), "items-path items-cell");
+              table.appendChild(row);
+            }
+          }
+        }
+        document.body.appendChild(table);
+      }
+    }
+
+    function getDescriptionForItemType(itemType) {
+      switch (itemType) {
+        case 0: 
+          return "SUCCESS";
+          break;
+        case 1: 
+          return "FAIL";
+          break;
+        case 3: 
+          return "ERROR";
+          break;
+        case 4: 
+          return "WARN";
+          break;
+        case 5: 
+          return "INTERNALERR";
+          break;
+        case 6: 
+          return "RECOMMEND";
+          break;          
+      }
+      return "INFO";
+    }
+
+    </script>
+    <style nonce="5ef403327578774e280f2897bfae9eab">
+      body {
+        font-family: Noto Sans, Arial, Helvetica, sans-serif;
+        padding: 8px;
+      }
+    
+      .items-table {
+        border: solid 1px #606060;
+        padding: 0px;
+        max-width: 100vw;
+      }
+    
+      .items-cell {
+        border: solid 1px #606060;
+        padding: 4px;
+        vertical-align: top;
+        font-size: x-small;
+        overflow-wrap: anywhere;
+        max-width: 25vw;
+      }
+    
+      .summary-table {
+        border: solid 1px #606060;
+        padding: 0px;
+        max-width: 100vw;
+      }
+    </style>
+    </head><body> 
+
+<script nonce="5ef403327578774e280f2897bfae9eab">
+generateReports();
+</script>
+</body></html>

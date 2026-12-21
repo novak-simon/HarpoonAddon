@@ -1,0 +1,284 @@
+// ct:/main.ts
+import { system as system2, world } from "@minecraft/server";
+
+// ct:/config.ts
+var harpoonConfig = {
+  itemId: "novaksim_ha:harpoon",
+  projectileEntityId: "novaksim_ha:harpoon_projectile",
+  anchorEntityId: "novaksim_ha:harpoon_anchor",
+  projectile: {
+    launchSpeed: 1.8,
+    gravity: 0.035,
+    airInertia: 0.99,
+    liquidInertia: 0.8,
+    spawnOffset: 0.55,
+    maxFlightTicks: 120,
+    maxRange: 48
+  },
+  pull: {
+    acceleration: 0.09,
+    maximumVelocity: 0.72,
+    stopDistance: 1.5,
+    gravityCompensation: 0.08,
+    playerAnchorHeight: 0.9
+  },
+  rope: {
+    particleId: "novaksim_ha:rope",
+    maximumPoints: 48,
+    updateIntervalTicks: 4,
+    spacing: 0.75
+  }
+};
+
+// ct:/harpoon/HarpoonManager.ts
+import {
+  system
+} from "@minecraft/server";
+
+// ct:/utils/Vector3.ts
+function add(a, b) {
+  return {
+    x: a.x + b.x,
+    y: a.y + b.y,
+    z: a.z + b.z
+  };
+}
+function scale(vector, factor) {
+  return {
+    x: vector.x * factor,
+    y: vector.y * factor,
+    z: vector.z * factor
+  };
+}
+function normalize(vector) {
+  const magnitude2 = Math.sqrt(vector.x * vector.x + vector.y * vector.y + vector.z * vector.z);
+  if (magnitude2 === 0) {
+    return { x: 0, y: 0, z: 0 };
+  }
+  return scale(vector, 1 / magnitude2);
+}
+function subtract(a, b) {
+  return {
+    x: a.x - b.x,
+    y: a.y - b.y,
+    z: a.z - b.z
+  };
+}
+function magnitude(vector) {
+  return Math.sqrt(vector.x * vector.x + vector.y * vector.y + vector.z * vector.z);
+}
+function distance(a, b) {
+  return magnitude(subtract(a, b));
+}
+
+// ct:/harpoon/Projectile.ts
+function launchHarpoon(player) {
+  const direction = normalize(player.getViewDirection());
+  const spawnLocation = add(player.getHeadLocation(), scale(direction, harpoonConfig.projectile.spawnOffset));
+  const projectile = player.dimension.spawnEntity(harpoonConfig.projectileEntityId, spawnLocation);
+  const projectileComponent = projectile.getComponent("minecraft:projectile");
+  if (!projectileComponent) {
+    projectile.remove();
+    throw new Error("Harpoon projectile is missing minecraft:projectile.");
+  }
+  projectileComponent.owner = player;
+  projectileComponent.gravity = harpoonConfig.projectile.gravity;
+  projectileComponent.airInertia = harpoonConfig.projectile.airInertia;
+  projectileComponent.liquidInertia = harpoonConfig.projectile.liquidInertia;
+  try {
+    projectileComponent.shoot(scale(direction, harpoonConfig.projectile.launchSpeed));
+  } catch (error) {
+    projectile.remove();
+    throw error;
+  }
+  return projectile;
+}
+function createHarpoonAnchor(dimension, location) {
+  return dimension.spawnEntity(harpoonConfig.anchorEntityId, location);
+}
+
+// ct:/harpoon/PullMechanic.ts
+function applyPull(player, target, elapsedTicks) {
+  const playerOrigin = {
+    x: player.location.x,
+    y: player.location.y + harpoonConfig.pull.playerAnchorHeight,
+    z: player.location.z
+  };
+  const distanceToTarget = magnitude(subtract(target, playerOrigin));
+  if (distanceToTarget <= harpoonConfig.pull.stopDistance) {
+    player.clearVelocity();
+    return true;
+  }
+  const direction = normalize(subtract(target, playerOrigin));
+  const speed = Math.min(harpoonConfig.pull.acceleration * elapsedTicks, harpoonConfig.pull.maximumVelocity);
+  const pullImpulse = scale(direction, speed);
+  player.clearVelocity();
+  player.applyImpulse({
+    x: pullImpulse.x,
+    y: pullImpulse.y + harpoonConfig.pull.gravityCompensation,
+    z: pullImpulse.z
+  });
+  return false;
+}
+
+// ct:/harpoon/RopeRenderer.ts
+function getRopeOrigin(player) {
+  return {
+    x: player.location.x,
+    y: player.location.y + harpoonConfig.pull.playerAnchorHeight,
+    z: player.location.z
+  };
+}
+function renderRope(dimension, start, end) {
+  const ropeVector = subtract(end, start);
+  const ropeLength = distance(start, end);
+  if (ropeLength === 0) {
+    return;
+  }
+  const pointCount = Math.min(harpoonConfig.rope.maximumPoints, Math.ceil(ropeLength / harpoonConfig.rope.spacing));
+  for (let pointIndex = 1; pointIndex < pointCount; pointIndex++) {
+    const fraction = pointIndex / pointCount;
+    dimension.spawnParticle(harpoonConfig.rope.particleId, add(start, scale(ropeVector, fraction)));
+  }
+}
+
+// ct:/harpoon/HarpoonManager.ts
+var HarpoonManager = class {
+  activeHarpoons = /* @__PURE__ */ new Map();
+  projectileOwners = /* @__PURE__ */ new Map();
+  handleUse(player) {
+    const active = this.activeHarpoons.get(player.id);
+    if (!active) {
+      this.throwHarpoon(player);
+      return;
+    }
+    if (active.phase === "ATTACHED") {
+      this.activeHarpoons.set(player.id, {
+        ...active,
+        phase: "PULLING",
+        startedAtTick: system.currentTick
+      });
+    } else if (active.phase === "PULLING") {
+      this.finish(player.id, active);
+    }
+  }
+  handleBlockHit(event) {
+    const ownerId = this.projectileOwners.get(event.projectile.id);
+    const active = ownerId ? this.activeHarpoons.get(ownerId) : void 0;
+    if (!ownerId || !active || active.phase !== "FLYING" || active.projectile.id !== event.projectile.id) {
+      this.removeProjectile(event.projectile);
+      return;
+    }
+    if (!active.player.isValid || active.player.dimension.id !== event.dimension.id) {
+      this.finish(ownerId, active);
+      this.removeProjectile(event.projectile);
+      return;
+    }
+    const location = { ...event.location };
+    this.removeProjectile(event.projectile);
+    this.projectileOwners.delete(event.projectile.id);
+    const anchor = createHarpoonAnchor(event.dimension, location);
+    this.activeHarpoons.set(ownerId, {
+      phase: "ATTACHED",
+      player: active.player,
+      anchor,
+      location,
+      dimensionId: event.dimension.id
+    });
+  }
+  handleEntityHit(event) {
+    const ownerId = this.projectileOwners.get(event.projectile.id);
+    if (ownerId) {
+      const active = this.activeHarpoons.get(ownerId);
+      if (active?.phase === "FLYING") {
+        this.activeHarpoons.delete(ownerId);
+      }
+      this.projectileOwners.delete(event.projectile.id);
+    }
+    this.removeProjectile(event.projectile);
+  }
+  handlePlayerDeath(entity) {
+    if (entity.typeId !== "minecraft:player") {
+      return;
+    }
+    const active = this.activeHarpoons.get(entity.id);
+    if (active) {
+      this.finish(entity.id, active);
+    }
+  }
+  tick() {
+    for (const [ownerId, active] of this.activeHarpoons) {
+      if (!active.player.isValid || active.player.dimension.id !== active.dimensionId) {
+        this.finish(ownerId, active);
+        continue;
+      }
+      if (active.phase === "FLYING") {
+        const flightExpired = system.currentTick - active.startedAtTick > harpoonConfig.projectile.maxFlightTicks;
+        const rangeExceeded = active.projectile.isValid && distance(active.launchLocation, active.projectile.location) > harpoonConfig.projectile.maxRange;
+        if (!active.projectile.isValid || flightExpired || rangeExceeded) {
+          this.finish(ownerId, active);
+        }
+      } else if (!active.anchor.isValid) {
+        this.activeHarpoons.delete(ownerId);
+      } else {
+        if (active.phase === "PULLING" && applyPull(active.player, active.location, system.currentTick - active.startedAtTick + 1)) {
+          this.finish(ownerId, active);
+          continue;
+        }
+        if (system.currentTick % harpoonConfig.rope.updateIntervalTicks === 0) {
+          renderRope(active.player.dimension, getRopeOrigin(active.player), active.location);
+        }
+      }
+    }
+  }
+  throwHarpoon(player) {
+    const projectile = launchHarpoon(player);
+    this.activeHarpoons.set(player.id, {
+      phase: "FLYING",
+      player,
+      projectile,
+      launchLocation: { ...projectile.location },
+      dimensionId: player.dimension.id,
+      startedAtTick: system.currentTick
+    });
+    this.projectileOwners.set(projectile.id, player.id);
+  }
+  finish(ownerId, active) {
+    if (active.phase === "FLYING") {
+      this.projectileOwners.delete(active.projectile.id);
+      this.removeProjectile(active.projectile);
+    } else if (active.anchor.isValid) {
+      active.anchor.remove();
+    }
+    this.activeHarpoons.delete(ownerId);
+  }
+  removeProjectile(projectile) {
+    if (projectile.isValid) {
+      projectile.remove();
+    }
+  }
+};
+
+// ct:/main.ts
+var harpoonManager = new HarpoonManager();
+world.beforeEvents.itemUse.subscribe((event) => {
+  if (event.itemStack.typeId === harpoonConfig.itemId) {
+    event.cancel = true;
+    const player = event.source;
+    system2.run(() => {
+      if (player.isValid) {
+        harpoonManager.handleUse(player);
+      }
+    });
+  }
+});
+world.afterEvents.projectileHitBlock.subscribe((event) => {
+  harpoonManager.handleBlockHit(event);
+});
+world.afterEvents.projectileHitEntity.subscribe((event) => {
+  harpoonManager.handleEntityHit(event);
+});
+world.afterEvents.entityDie.subscribe((event) => {
+  harpoonManager.handlePlayerDeath(event.deadEntity);
+});
+system2.runInterval(() => harpoonManager.tick(), 1);

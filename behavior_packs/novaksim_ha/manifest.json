@@ -1,0 +1,57 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Harpoon Add-on Behavior Pack",
+    "description": "Scripted behavior for the Harpoon Add-on Prototype",
+    "uuid": "2f86287a-6619-41d6-a0ab-6b574236053f",
+    "version": [
+      1,
+      0,
+      6
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "description": "Script resources",
+      "language": "javascript",
+      "type": "script",
+      "uuid": "052654ab-a2e6-4b20-adea-59718c9ab21f",
+      "version": [
+        1,
+        0,
+        6
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "84ab5bbc-e3b0-4245-8f5e-428a4d2b5cf3",
+      "version": [
+        1,
+        0,
+        6
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": [
+        2,
+        12,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "generated_with": {
+      "mctoolscli": [
+        "0.23.1"
+      ]
+    }
+  }
+}
