@@ -14,13 +14,13 @@
     "entityTypeResourceCount": 14,
     "behaviorPackAnimationCount": 0,
     "behaviorPackAnimationControllerCount": 0,
-    "overallSize": 658079,
-    "fileCounts": 350,
-    "folderCounts": 78,
-    "contentSize": 265481,
-    "contentFileCounts": 307,
-    "contentFolderCounts": 59,
-    "fileCount": 350,
+    "overallSize": 523486,
+    "fileCounts": 191,
+    "folderCounts": 50,
+    "contentSize": 130517,
+    "contentFileCounts": 153,
+    "contentFolderCounts": 31,
+    "fileCount": 191,
     "defaultBehaviorPackUuid": "2f86287a-6619-41d6-a0ab-6b574236053f",
     "defaultIcon": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAFqAAABagF7rdg2AAAK0klEQVR4nO2d/3XjuBGAv8u7/8VUYKYCOxUYW8EqFSyvgt1UEF0FsStYuoLYFRxVQawKjqogUgXMHyM+ybLwgyQIgBK/9/hkixQ55AwwA2AI/NI0DTO3y19iCzATl19jCxCY/LCZqA/bTXCNBqCAByA7/J0B9z3PtQF2QHX4fD/8fTX8MvEYoFVyu/VVdFc2iCG02y7Qdb0zRQPIgSVQEE7hNjZACbwyMfcxFQPIEIUXpKN0Ha0xlEygZkjdABSi9G9xxejNC2IIVVwx9KRqAMVhe4wrhjfWHGuFpEjNAJbAE3Dn6Xx7JHKvOfrmyvIbdfjMD9sDsPAkzxb4gcQKSZCKAShgxbASv0eU+37y6csHZ4ghqJPPIUaxRu63GibWcGIbQIaU+L4+foOUpldE4SF5QGqsJf0D0xekRogWLMY0gAJRfteStD38LqUmV44Ywg+6u6/94XelX5HciGEAGaK8rtV98hH1AUW/lssaMaKwtUHTNCG3ZdM0u6YbZdM0eWA5fWz5QfYu7Bp5RsHkDPlAnjo+jKkq3ochPIWSL4QL6FrlvyE+sR5LoEjkSOzy1fH4IC5h7HyAB8Rnuyh/C3xBbroeT6Ro1Mi9fUHu1cYj8uwexhNpXANole/SRHo+Of7aqZB7fXY49p6RjWAsF9Aq09bE2yOlohpDiAmgEPfo8pwUI/R1jFEDuCp/jfjFagQZpkKFPIO15bgFI9UEvg3AVfnPiEUnP1wagB3yLGwuYRQj8OkCXJX/GwmOiiVCAfy0HOPVHfgyABfl37q/d0Vhjwu8GYEPA8iwR/ujBTFXikuB2uDBjfqIAV6Zle+bd+SZ7Q3H3OMhr2CoATxh7uSZld8fFyN4RHTQmyEuYAn8x3LMF2afPxQF/GE55h/0rA36GkCGdG2afNQc7fujwNw62CP9CZ3jgb4uwBalPjMr3ycl5n6CBQFrgAKzNa45JlbO+KXCHHN1rnW7GoCt6u9dFc044f35d3UBthy+8ClNt8UOecY6FnRsFXQxAIU5z+2ZOeIPQYU5HvhGBxfcxQVU6P3PFum9Cln625Ts/HDt98NWcv39Dhlyj7oMZPc4zDF3bGnJYVOhctgaybGrLPJcSz6haVOWZ+CUXOpaA9QGa3vD7Jd84tL/0LJH/OET1xuXvKLPMdxinw3FqQYoLJYWsqTZSv4latfSMMEtt9x7YTuHSxBYGPa9EC6B84F+7w7eIV3WFSMnWEagRnSgo7CdwGYACvNDX9ku4JGhbuYR+C8SJGaDpUmHlWHfI5Zg0GYAhWFfyNIP/noXvyFyrzydLzY1A2oBUxCYAf8z/PZvhDWACv8TRmyRB1R5Pm9ocuBPw/6/ogmETTVAYdgXuvSPxR0y1FrhEjGnS03PWqCvAZQmaSbII1KCnphufFAa9hW6HToDyNGneW2ZfpWp4ztSmn5ElqMPFfpXzu7R1HA6AzBF3INSkCbAAvg3x5SsKWHSzUWd6gygMJwomQmORuYeiQ9emU58YNJNcenLSwaQoa/+N1xH8NeFr0h8sCL9+KBGdHSJey7If8kAlOECt1L6L/Ev5AEXccWwYtKROv9iNoBuLJB0uIp044PRDKCddHFGmo1/IE2vPKokn3lH/y6BOv/ikgHo/H/VT56r5hvywFeR5Tin0nz/SbfnBqAMJ51L/2UWHOODUHkRNky6Uqf/nBuAabi06inMrZDSsHNl2PdBtnMDMDVz5hrAjRSGnU26+iCTqwvYc71pVWPRDjvH6Fbe4RgIutYAc+nvR9utXBO+2ajTmbEG0LUA6qHS3Dgxhp1rzfcfdOz6YojuZDPdCDnsXLscdGoA+ShizFyiHXaO1WzM2z9cDaAaSZBbZoE0G8caXq8M+/L2j3nt4Ph8J2IH0mwAaRAtyWY2gDS4I1Lv4WwA6RDFDcwGcOPMBpAOUbraZwNIhyrGRU8NoDYcp8YV4+bZ4n+8RRn21e0frgYwMy6hRwzr9g9XF5CPIsYMyNx+YyTb5i4HnRuALqfc6WQzndgic/yWI50/13z/Qce/nu3URaKxU5yuiVBzF+l09uGa5zVApfnRgvTfipkCb4hiVoyr/Az9RFrV6T/nBmASaq4F+rMh7KKYJl0ZawDndOIZJ/ZIkNcuARMKZdj3QceuLgDmGqArvyOBWBnh2s7p/edBIEh1dSk3UPWX56ZYIy+Q1hFlUJrvP7XyLvUDVJofL5hrARPt4teKuMp/wDEAhG4GAOm8+pQSe+CfpLMMrklH1fkXswEM4xlRfErT5gw2gB3mWSbyziJdH2vg70gffkpvTOWYZ3f5JKtuLKA0XOSWa4G2+1aR5ttSJt2Ul77UGYBpcGKKU6gNZc+xWZfyLCkm3VyUW2cANXo3cMdtNQlfEMWv4ophRaFf00E7uZdpOLg07CscBJo6a6RZV5CWn9dRGPaVuh23Pln0JbZIaS8DXMsXOSNMFr3DPAHxyibVBPkd6UgpI8vRlZVh3wuGGsyWEVQa9n3jepqEb0iNtmIa1f0pOebl/ErTj20GUCG+UMfK8vvUCT1MOwYrw741lt5Jl5zA0rBvqrVArGFa3+SYS7+1h9LVAHTTkDtdxBOVp/O03belp/PFxPTstzj0WbhmBZs6GL4Spl9gaAfMGvHzqXXf9kWhXzMQHDvsprZ0rGmhRB3Xsi7QKd6Wju3yatjKsO/Ost8XBfoeynNSG6b1yQq98tv9bnRcqbK0rFSpAqyWmTVuawdnAWSJsSmHe3c+XxcXAPa1e/dIiQvhYxVSI+Qn370jgVEd4Pox8P78uxoAyEP/adjvvnT5TFcqzN3hv9GxddPn9fASc+fQI2llyFwLT5iV/0aPpm2fGgDclnHvbI0zWgrMtW5v19t3gogd9iHhn8yuwAcKs/JhwJD1kBlCXpFeNdsxcyp5fx6wd4A9Oxyjpa8LOKXC7Jv2pJtDlzLtOIXJzQ4OuH3MEbTE3DmzII1VNKaEi/I3eEjQ9WEAbTygW6AAjkagPFzv2lHYlb/HU6qar1nC3hHBbUbwB7eRT9iXAnlGNuUrPLlUn9PEuRgBSEQ79xN85gl7tO89nvIRBJ7j4r9AApgl1zE0O4QMieJtCa+jBNNjTBTpWhM8EmctnZRQyDOIonwYb6ZQVyNo44IQS6ikRIbcs83fw8jN6DGnim2NwGX8/vvJ8deOQu71u8OxG0buQxkjBjjH1ce1vCHpTPVYAkUiR8ZGXJ9DkBgpxGTRO8SKbd3GLV+Rt1xKpplxfE6O3MufuCv/GXlm4wfIgbNZlk3T7CwZLZcyXPLAcvrY8saeQXXOrpFnFEzOEC7gnK4uoeUFKUmVZ3l8o5AOHVO+/iWiNItjGEBLgUTCtij4nO3hd6+kEyfkiPJ+YE7WvMT+8LvSr0huxDQAODaHupaWlg1iCK+EH218QJS+RD8ti40XIr+nENsAWhSSyjzk9e894h7eTz59PdgMUbg6+exac52yRu63GibWcFIxgJYlUiN0rUZ17BFDqDm6i8ryG3X4zA+bad69riT3kkpqBtBSHLYQE0KEYI34+DKuGJ9J1QBaFP0i6lRIvuWSugG0ZBxrhb4BVyg2HEt78iOdUzGAU3IkVihIxxhapafUNHViigZwSoa4iXYLZRAbpFpvt+RLuo6pG8AlFBK5t8aR0d8w2ulVq8Nn28S8Gq7RAEzk2AeYaiZWjQ/h1gxg5ox57eAb5/9z40yUGUcL8wAAAABJRU5ErkJggg==",
     "defaultBehaviorPackMinEngineVersion": "1.26.70",
@@ -37,6 +37,7 @@
     "subpackCount": 0,
     "entityTypeComponents": [
       "minecraftCollisionBox",
+      "minecraftDamageSensor",
       "minecraftInteract",
       "minecraftPhysics",
       "minecraftProjectile"
@@ -157,33 +158,34 @@
         "count": 7
       },
       "entityType.defaultComponents": {
-        "minecraftCollisionBox": 56,
-        "minecraftPhysics": 56,
-        "minecraftProjectile": 28,
-        "minecraftInteract": 7
+        "minecraftCollisionBox": 28,
+        "minecraftPhysics": 28,
+        "minecraftInteract": 14,
+        "minecraftProjectile": 14,
+        "minecraftDamageSensor": 14
       },
       "itemType.components": {
-        "minecraftDisplayName": 28,
-        "minecraftHandEquipped": 28,
-        "minecraftIcon": 28,
-        "minecraftMaxStackSize": 28,
-        "minecraftTags": 4,
-        "minecraftDurability": 8,
-        "minecraftProjectile": 28,
-        "minecraftThrowable": 28,
-        "minecraftUseModifiers": 28
+        "minecraftDisplayName": 14,
+        "minecraftHandEquipped": 14,
+        "minecraftIcon": 14,
+        "minecraftMaxStackSize": 14,
+        "minecraftTags": 2,
+        "minecraftDurability": 4,
+        "minecraftProjectile": 14,
+        "minecraftThrowable": 14,
+        "minecraftUseModifiers": 14
       },
       "particleType.particleEmitterComponents": {
-        "minecraftEmitterLifetimeOnce": 4,
-        "minecraftEmitterRateInstant": 4,
-        "minecraftEmitterShapePoint": 4
+        "minecraftEmitterLifetimeOnce": 2,
+        "minecraftEmitterRateInstant": 2,
+        "minecraftEmitterShapePoint": 2
       },
       "particleType.particleComponents": {
-        "minecraftParticleLifetimeExpression": 4,
-        "minecraftParticleInitialSpeed": 4,
-        "minecraftParticleMotionDynamic": 4,
-        "minecraftParticleAppearanceBillboard": 4,
-        "minecraftParticleAppearanceTinting": 4
+        "minecraftParticleLifetimeExpression": 2,
+        "minecraftParticleInitialSpeed": 2,
+        "minecraftParticleMotionDynamic": 2,
+        "minecraftParticleAppearanceBillboard": 2,
+        "minecraftParticleAppearanceTinting": 2
       },
       "behaviorPackManifest.size": {
         "instanceCount": 1,
@@ -201,17 +203,17 @@
       },
       "entityType.size": {
         "instanceCount": 14,
-        "total": 6096,
-        "max": 447,
-        "min": 423,
-        "average": 435
+        "total": 7174,
+        "max": 524,
+        "min": 500,
+        "average": 512
       },
       "entityType.lines": {
         "instanceCount": 14,
-        "total": 329,
-        "max": 24,
-        "min": 23,
-        "average": 24
+        "total": 399,
+        "max": 29,
+        "min": 28,
+        "average": 29
       },
       "typeScript.size": {
         "instanceCount": 7,
@@ -257,10 +259,10 @@
       },
       "animation.size": {
         "instanceCount": 1,
-        "total": 161,
-        "max": 161,
-        "min": 161,
-        "average": 161
+        "total": 162,
+        "max": 162,
+        "min": 162,
+        "average": 162
       },
       "animation.lines": {
         "instanceCount": 1,
@@ -537,17 +539,17 @@
       },
       "unknown.size": {
         "instanceCount": 1,
-        "total": 3439,
-        "max": 3439,
-        "min": 3439,
-        "average": 3439
+        "total": 3517,
+        "max": 3517,
+        "min": 3517,
+        "average": 3517
       },
       "unknown.lines": {
         "instanceCount": 1,
-        "total": 44,
-        "max": 44,
-        "min": 44,
-        "average": 44
+        "total": 45,
+        "max": 45,
+        "min": 45,
+        "average": 45
       },
       "animationCount.resource": {
         "count": 1
@@ -983,9 +985,9 @@
     "internalProcessingErrorSummary": "",
     "warningSummary": "",
     "testFailSummary": "",
-    "infoGenerationTime": 1030,
-    "endToEndGenerationTime": 1180,
-    "reds": 21959,
+    "infoGenerationTime": 953,
+    "endToEndGenerationTime": 1136,
+    "reds": 24115,
     "summary": {
       "BASEGAMEVER": {
         "2": {
@@ -2643,361 +2645,12 @@
       "iTp": 2,
       "gId": "JSONTAGS",
       "gIx": 101,
-      "d": "/entities/harpoon_anchor.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_anchor.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_anchor_copper.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_anchor_copper.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_anchor_gold.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_anchor_gold.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_anchor_iron.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_anchor_iron.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_anchor_netherite.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_anchor_netherite.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_anchor_stone.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_anchor_stone.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_anchor_wood.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_anchor_wood.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_projectile.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1,
-          "minecraftProjectile": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_projectile.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1,
-          "minecraftProjectile": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_projectile_copper.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1,
-          "minecraftProjectile": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_projectile_copper.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1,
-          "minecraftProjectile": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_projectile_gold.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1,
-          "minecraftProjectile": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_projectile_gold.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1,
-          "minecraftProjectile": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_projectile_iron.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1,
-          "minecraftProjectile": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_projectile_iron.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1,
-          "minecraftProjectile": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_projectile_netherite.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1,
-          "minecraftProjectile": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_projectile_netherite.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1,
-          "minecraftProjectile": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_projectile_stone.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1,
-          "minecraftProjectile": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_projectile_stone.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1,
-          "minecraftProjectile": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_projectile_wood.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1,
-          "minecraftProjectile": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
-      "d": "/entities/harpoon_projectile_wood.json",
-      "fs": {
-        "defaultComponents": {
-          "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1,
-          "minecraftProjectile": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 101,
       "d": "/novaksim_ha_bp/entities/harpoon_anchor.json",
       "fs": {
         "defaultComponents": {
           "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
+          "minecraftPhysics": 1,
+          "minecraftInteract": 1
         }
       }
     },
@@ -3009,7 +2662,8 @@
       "fs": {
         "defaultComponents": {
           "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
+          "minecraftPhysics": 1,
+          "minecraftInteract": 1
         }
       }
     },
@@ -3021,7 +2675,8 @@
       "fs": {
         "defaultComponents": {
           "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
+          "minecraftPhysics": 1,
+          "minecraftInteract": 1
         }
       }
     },
@@ -3033,7 +2688,8 @@
       "fs": {
         "defaultComponents": {
           "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
+          "minecraftPhysics": 1,
+          "minecraftInteract": 1
         }
       }
     },
@@ -3045,7 +2701,8 @@
       "fs": {
         "defaultComponents": {
           "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
+          "minecraftPhysics": 1,
+          "minecraftInteract": 1
         }
       }
     },
@@ -3057,7 +2714,8 @@
       "fs": {
         "defaultComponents": {
           "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
+          "minecraftPhysics": 1,
+          "minecraftInteract": 1
         }
       }
     },
@@ -3069,7 +2727,8 @@
       "fs": {
         "defaultComponents": {
           "minecraftCollisionBox": 1,
-          "minecraftPhysics": 1
+          "minecraftPhysics": 1,
+          "minecraftInteract": 1
         }
       }
     },
@@ -3174,6 +2833,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftInteract": 1
         }
       }
@@ -3188,6 +2848,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftInteract": 1
         }
       }
@@ -3202,6 +2863,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftInteract": 1
         }
       }
@@ -3216,6 +2878,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftInteract": 1
         }
       }
@@ -3230,6 +2893,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftInteract": 1
         }
       }
@@ -3244,6 +2908,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftInteract": 1
         }
       }
@@ -3258,6 +2923,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftInteract": 1
         }
       }
@@ -3272,6 +2938,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftProjectile": 1
         }
       }
@@ -3286,6 +2953,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftProjectile": 1
         }
       }
@@ -3300,6 +2968,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftProjectile": 1
         }
       }
@@ -3314,6 +2983,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftProjectile": 1
         }
       }
@@ -3328,6 +2998,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftProjectile": 1
         }
       }
@@ -3342,6 +3013,7 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftProjectile": 1
         }
       }
@@ -3356,251 +3028,8 @@
         "defaultComponents": {
           "minecraftCollisionBox": 1,
           "minecraftPhysics": 1,
+          "minecraftDamageSensor": 1,
           "minecraftProjectile": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 103,
-      "d": "/items/harpoon.json",
-      "fs": {
-        "components": {
-          "minecraftDisplayName": 1,
-          "minecraftHandEquipped": 1,
-          "minecraftIcon": 1,
-          "minecraftMaxStackSize": 1,
-          "minecraftTags": 1,
-          "minecraftDurability": 1,
-          "minecraftProjectile": 1,
-          "minecraftThrowable": 1,
-          "minecraftUseModifiers": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 103,
-      "d": "/items/harpoon.json",
-      "fs": {
-        "components": {
-          "minecraftDisplayName": 1,
-          "minecraftHandEquipped": 1,
-          "minecraftIcon": 1,
-          "minecraftMaxStackSize": 1,
-          "minecraftTags": 1,
-          "minecraftDurability": 1,
-          "minecraftProjectile": 1,
-          "minecraftThrowable": 1,
-          "minecraftUseModifiers": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 103,
-      "d": "/items/harpoon_copper.json",
-      "fs": {
-        "components": {
-          "minecraftDisplayName": 1,
-          "minecraftHandEquipped": 1,
-          "minecraftIcon": 1,
-          "minecraftMaxStackSize": 1,
-          "minecraftProjectile": 1,
-          "minecraftThrowable": 1,
-          "minecraftUseModifiers": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 103,
-      "d": "/items/harpoon_copper.json",
-      "fs": {
-        "components": {
-          "minecraftDisplayName": 1,
-          "minecraftHandEquipped": 1,
-          "minecraftIcon": 1,
-          "minecraftMaxStackSize": 1,
-          "minecraftProjectile": 1,
-          "minecraftThrowable": 1,
-          "minecraftUseModifiers": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 103,
-      "d": "/items/harpoon_gold.json",
-      "fs": {
-        "components": {
-          "minecraftDisplayName": 1,
-          "minecraftHandEquipped": 1,
-          "minecraftIcon": 1,
-          "minecraftMaxStackSize": 1,
-          "minecraftProjectile": 1,
-          "minecraftThrowable": 1,
-          "minecraftUseModifiers": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 103,
-      "d": "/items/harpoon_gold.json",
-      "fs": {
-        "components": {
-          "minecraftDisplayName": 1,
-          "minecraftHandEquipped": 1,
-          "minecraftIcon": 1,
-          "minecraftMaxStackSize": 1,
-          "minecraftProjectile": 1,
-          "minecraftThrowable": 1,
-          "minecraftUseModifiers": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 103,
-      "d": "/items/harpoon_iron.json",
-      "fs": {
-        "components": {
-          "minecraftDisplayName": 1,
-          "minecraftHandEquipped": 1,
-          "minecraftIcon": 1,
-          "minecraftMaxStackSize": 1,
-          "minecraftProjectile": 1,
-          "minecraftThrowable": 1,
-          "minecraftUseModifiers": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 103,
-      "d": "/items/harpoon_iron.json",
-      "fs": {
-        "components": {
-          "minecraftDisplayName": 1,
-          "minecraftHandEquipped": 1,
-          "minecraftIcon": 1,
-          "minecraftMaxStackSize": 1,
-          "minecraftProjectile": 1,
-          "minecraftThrowable": 1,
-          "minecraftUseModifiers": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 103,
-      "d": "/items/harpoon_netherite.json",
-      "fs": {
-        "components": {
-          "minecraftDisplayName": 1,
-          "minecraftHandEquipped": 1,
-          "minecraftIcon": 1,
-          "minecraftMaxStackSize": 1,
-          "minecraftDurability": 1,
-          "minecraftProjectile": 1,
-          "minecraftThrowable": 1,
-          "minecraftUseModifiers": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 103,
-      "d": "/items/harpoon_netherite.json",
-      "fs": {
-        "components": {
-          "minecraftDisplayName": 1,
-          "minecraftHandEquipped": 1,
-          "minecraftIcon": 1,
-          "minecraftMaxStackSize": 1,
-          "minecraftDurability": 1,
-          "minecraftProjectile": 1,
-          "minecraftThrowable": 1,
-          "minecraftUseModifiers": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 103,
-      "d": "/items/harpoon_stone.json",
-      "fs": {
-        "components": {
-          "minecraftDisplayName": 1,
-          "minecraftHandEquipped": 1,
-          "minecraftIcon": 1,
-          "minecraftMaxStackSize": 1,
-          "minecraftProjectile": 1,
-          "minecraftThrowable": 1,
-          "minecraftUseModifiers": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 103,
-      "d": "/items/harpoon_stone.json",
-      "fs": {
-        "components": {
-          "minecraftDisplayName": 1,
-          "minecraftHandEquipped": 1,
-          "minecraftIcon": 1,
-          "minecraftMaxStackSize": 1,
-          "minecraftProjectile": 1,
-          "minecraftThrowable": 1,
-          "minecraftUseModifiers": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 103,
-      "d": "/items/harpoon_wood.json",
-      "fs": {
-        "components": {
-          "minecraftDisplayName": 1,
-          "minecraftHandEquipped": 1,
-          "minecraftIcon": 1,
-          "minecraftMaxStackSize": 1,
-          "minecraftProjectile": 1,
-          "minecraftThrowable": 1,
-          "minecraftUseModifiers": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 103,
-      "d": "/items/harpoon_wood.json",
-      "fs": {
-        "components": {
-          "minecraftDisplayName": 1,
-          "minecraftHandEquipped": 1,
-          "minecraftIcon": 1,
-          "minecraftMaxStackSize": 1,
-          "minecraftProjectile": 1,
-          "minecraftThrowable": 1,
-          "minecraftUseModifiers": 1
         }
       }
     },
@@ -3865,18 +3294,6 @@
       "iTp": 2,
       "gId": "JSONTAGS",
       "gIx": 105,
-      "d": "/textures/item_texture.json"
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 105,
-      "d": "/textures/item_texture.json"
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 105,
       "p": "/resource_packs/novaksim_ha/textures/item_texture.json",
       "d": "/resource_packs/novaksim_ha/textures/item_texture.json"
     },
@@ -3885,46 +3302,6 @@
       "gId": "JSONTAGS",
       "gIx": 111,
       "d": "/novaksim_ha_rp/particles/harpoon_rope.json",
-      "fs": {
-        "particleEmitterComponents": {
-          "minecraftEmitterLifetimeOnce": 1,
-          "minecraftEmitterRateInstant": 1,
-          "minecraftEmitterShapePoint": 1
-        },
-        "particleComponents": {
-          "minecraftParticleLifetimeExpression": 1,
-          "minecraftParticleInitialSpeed": 1,
-          "minecraftParticleMotionDynamic": 1,
-          "minecraftParticleAppearanceBillboard": 1,
-          "minecraftParticleAppearanceTinting": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 111,
-      "d": "/particles/harpoon_rope.json",
-      "fs": {
-        "particleEmitterComponents": {
-          "minecraftEmitterLifetimeOnce": 1,
-          "minecraftEmitterRateInstant": 1,
-          "minecraftEmitterShapePoint": 1
-        },
-        "particleComponents": {
-          "minecraftParticleLifetimeExpression": 1,
-          "minecraftParticleInitialSpeed": 1,
-          "minecraftParticleMotionDynamic": 1,
-          "minecraftParticleAppearanceBillboard": 1,
-          "minecraftParticleAppearanceTinting": 1
-        }
-      }
-    },
-    {
-      "iTp": 2,
-      "gId": "JSONTAGS",
-      "gIx": 111,
-      "d": "/particles/harpoon_rope.json",
       "fs": {
         "particleEmitterComponents": {
           "minecraftEmitterLifetimeOnce": 1,
@@ -3994,17 +3371,17 @@
       "fs": {
         "size": {
           "instanceCount": 14,
-          "total": 6096,
-          "max": 447,
-          "min": 423,
-          "average": 435
+          "total": 7174,
+          "max": 524,
+          "min": 500,
+          "average": 512
         },
         "lines": {
           "instanceCount": 14,
-          "total": 329,
-          "max": 24,
-          "min": 23,
-          "average": 24
+          "total": 399,
+          "max": 29,
+          "min": 28,
+          "average": 29
         }
       }
     },
@@ -4078,10 +3455,10 @@
       "fs": {
         "size": {
           "instanceCount": 1,
-          "total": 161,
-          "max": 161,
-          "min": 161,
-          "average": 161
+          "total": 162,
+          "max": 162,
+          "min": 162,
+          "average": 162
         },
         "lines": {
           "instanceCount": 1,
@@ -4515,17 +3892,17 @@
       "fs": {
         "size": {
           "instanceCount": 1,
-          "total": 3439,
-          "max": 3439,
-          "min": 3439,
-          "average": 3439
+          "total": 3517,
+          "max": 3517,
+          "min": 3517,
+          "average": 3517
         },
         "lines": {
           "instanceCount": 1,
-          "total": 44,
-          "max": 44,
-          "min": 44,
-          "average": 44
+          "total": 45,
+          "max": 45,
+          "min": 45,
+          "average": 45
         }
       }
     },
@@ -4590,7 +3967,7 @@
       "gId": "PACK",
       "gIx": 106,
       "p": "/behavior_packs/novaksim_ha/manifest.json",
-      "d": "2f86287a-6619-41d6-a0ab-6b574236053f|1.0.21"
+      "d": "2f86287a-6619-41d6-a0ab-6b574236053f|1.0.22"
     },
     {
       "iTp": 2,
@@ -4666,7 +4043,7 @@
       "gId": "PACK",
       "gIx": 116,
       "p": "/resource_packs/novaksim_ha/manifest.json",
-      "d": "84ab5bbc-e3b0-4245-8f5e-428a4d2b5cf3|1.0.21"
+      "d": "84ab5bbc-e3b0-4245-8f5e-428a4d2b5cf3|1.0.22"
     },
     {
       "iTp": 2,
@@ -4689,7 +4066,7 @@
       "iTp": 7,
       "gId": "PACKFILECOUNT",
       "gIx": 101,
-      "d": 350
+      "d": 191
     },
     {
       "iTp": 1,
@@ -4705,37 +4082,37 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 101,
-      "d": 658079
+      "d": 523486
     },
     {
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 102,
-      "d": 350
+      "d": 191
     },
     {
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 103,
-      "d": 78
+      "d": 50
     },
     {
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 104,
-      "d": 265481
+      "d": 130517
     },
     {
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 105,
-      "d": 307
+      "d": 153
     },
     {
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 106,
-      "d": 59
+      "d": 31
     },
     {
       "iTp": 1,

@@ -31,6 +31,7 @@ npx --yes @minecraft/creator-tools@0.23.1 export addon -i . -o .\dist\packages
 - On touch-screen devices, use the on-screen Pull button when targeting the attached harpoon.
 - The harpoon remains in your inventory after use.
 - A successful throw consumes one durability point on variants that have durability configured (currently Diamond and Netherite).
+- Flying projectiles and placed anchors ignore incoming damage, including cactus contact.
 - While winching, movement is guided directly toward the anchor; the script clears current velocity and applies a gravity-compensating pull. The stable API cannot disable player gravity itself.
 - On arrival, the player receives a configurable forward-and-upward mantle impulse to help get onto the ledge.
 

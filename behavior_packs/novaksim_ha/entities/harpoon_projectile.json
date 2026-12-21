@@ -16,6 +16,14 @@
         "has_collision": true,
         "has_gravity": true
       },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
       "minecraft:projectile": {
         "gravity": 0.035,
         "inertia": 0.99,
