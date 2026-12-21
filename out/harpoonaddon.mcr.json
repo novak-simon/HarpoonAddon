@@ -14,7 +14,7 @@
     "entityTypeResourceCount": 14,
     "behaviorPackAnimationCount": 0,
     "behaviorPackAnimationControllerCount": 0,
-    "overallSize": 510470,
+    "overallSize": 510466,
     "fileCounts": 191,
     "folderCounts": 50,
     "contentSize": 132111,
@@ -985,8 +985,8 @@
     "internalProcessingErrorSummary": "",
     "warningSummary": "",
     "testFailSummary": "",
-    "infoGenerationTime": 542,
-    "endToEndGenerationTime": 666,
+    "infoGenerationTime": 1235,
+    "endToEndGenerationTime": 1388,
     "reds": 24115,
     "summary": {
       "BASEGAMEVER": {
@@ -4096,7 +4096,7 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 101,
-      "d": 510470
+      "d": 510466
     },
     {
       "iTp": 7,
