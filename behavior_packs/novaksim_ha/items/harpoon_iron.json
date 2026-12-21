@@ -12,9 +12,7 @@
         "value": "item.novaksim_ha:harpoon_iron.name"
       },
       "minecraft:hand_equipped": true,
-      "minecraft:icon": {
-        "texture": "novaksim_ha:harpoon_iron"
-      },
+      "minecraft:icon": "novaksim_ha:harpoon_iron",
       "minecraft:max_stack_size": 1,
       "minecraft:projectile": {
         "projectile_entity": "novaksim_ha:harpoon_projectile_iron"
