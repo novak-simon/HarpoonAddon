@@ -6,7 +6,7 @@
       "bones": {
         "bb_main": {
           "scale": [0.5, 0.5, 0.5],
-          "position": [0, 32, 32]
+          "position": [0, 16, -32]
         }
       }
     }
