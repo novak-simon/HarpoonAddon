@@ -3,8 +3,6 @@ import { system as system2, world } from "@minecraft/server";
 
 // ct:/config.ts
 var harpoonConfig = {
-  projectileEntityId: "novaksim_ha:harpoon_projectile",
-  anchorEntityId: "novaksim_ha:harpoon_anchor",
   projectile: {
     launchSpeed: 1.8,
     gravity: 0.035,
@@ -31,36 +29,50 @@ var harpoonConfig = {
 var harpoonVariants = [
   {
     itemId: "novaksim_ha:harpoon_netherite",
+    projectileEntityId: "novaksim_ha:harpoon_projectile_netherite",
+    anchorEntityId: "novaksim_ha:harpoon_anchor_netherite",
     maxRange: 64,
     maximumVelocity: 0.9
   },
   {
     itemId: "novaksim_ha:harpoon",
+    projectileEntityId: "novaksim_ha:harpoon_projectile",
+    anchorEntityId: "novaksim_ha:harpoon_anchor",
     maxRange: 48,
     maximumVelocity: 0.72
   },
   {
     itemId: "novaksim_ha:harpoon_iron",
+    projectileEntityId: "novaksim_ha:harpoon_projectile_iron",
+    anchorEntityId: "novaksim_ha:harpoon_anchor_iron",
     maxRange: 36,
     maximumVelocity: 0.62
   },
   {
     itemId: "novaksim_ha:harpoon_gold",
+    projectileEntityId: "novaksim_ha:harpoon_projectile_gold",
+    anchorEntityId: "novaksim_ha:harpoon_anchor_gold",
     maxRange: 30,
     maximumVelocity: 0.78
   },
   {
     itemId: "novaksim_ha:harpoon_copper",
+    projectileEntityId: "novaksim_ha:harpoon_projectile_copper",
+    anchorEntityId: "novaksim_ha:harpoon_anchor_copper",
     maxRange: 24,
     maximumVelocity: 0.52
   },
   {
     itemId: "novaksim_ha:harpoon_stone",
+    projectileEntityId: "novaksim_ha:harpoon_projectile_stone",
+    anchorEntityId: "novaksim_ha:harpoon_anchor_stone",
     maxRange: 14,
     maximumVelocity: 0.42
   },
   {
     itemId: "novaksim_ha:harpoon_wood",
+    projectileEntityId: "novaksim_ha:harpoon_projectile_wood",
+    anchorEntityId: "novaksim_ha:harpoon_anchor_wood",
     maxRange: 6,
     maximumVelocity: 0.32
   }
@@ -111,10 +123,10 @@ function distance(a, b) {
 }
 
 // ct:/harpoon/Projectile.ts
-function launchHarpoon(player) {
+function launchHarpoon(player, projectileEntityId) {
   const direction = normalize(player.getViewDirection());
   const spawnLocation = add(player.getHeadLocation(), scale(direction, harpoonConfig.projectile.spawnOffset));
-  const projectile = player.dimension.spawnEntity(harpoonConfig.projectileEntityId, spawnLocation);
+  const projectile = player.dimension.spawnEntity(projectileEntityId, spawnLocation);
   const projectileComponent = projectile.getComponent("minecraft:projectile");
   if (!projectileComponent) {
     projectile.remove();
@@ -126,14 +138,29 @@ function launchHarpoon(player) {
   projectileComponent.liquidInertia = harpoonConfig.projectile.liquidInertia;
   try {
     projectileComponent.shoot(scale(direction, harpoonConfig.projectile.launchSpeed));
+    orientHarpoon(projectile);
   } catch (error) {
     projectile.remove();
     throw error;
   }
   return projectile;
 }
-function createHarpoonAnchor(dimension, location) {
-  return dimension.spawnEntity(harpoonConfig.anchorEntityId, location);
+function createHarpoonAnchor(dimension, location, anchorEntityId, rotation) {
+  const anchor = dimension.spawnEntity(anchorEntityId, location);
+  anchor.setRotation(rotation);
+  return anchor;
+}
+function orientHarpoon(projectile) {
+  const velocity = projectile.getVelocity();
+  const horizontalSpeed = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
+  if (horizontalSpeed === 0 && velocity.y === 0) {
+    return;
+  }
+  const degrees = 180 / Math.PI;
+  projectile.setRotation({
+    x: -Math.atan2(velocity.y, horizontalSpeed) * degrees,
+    y: Math.atan2(-velocity.x, velocity.z) * degrees
+  });
 }
 
 // ct:/harpoon/PullMechanic.ts
@@ -230,9 +257,10 @@ var HarpoonManager = class {
       return;
     }
     const location = { ...event.location };
+    const rotation = event.projectile.getRotation();
     this.removeProjectile(event.projectile);
     this.projectileOwners.delete(event.projectile.id);
-    const anchor = createHarpoonAnchor(event.dimension, location);
+    const anchor = createHarpoonAnchor(event.dimension, location, active.variant.anchorEntityId, rotation);
     this.activeHarpoons.set(ownerId, {
       phase: "ATTACHED",
       player: active.player,
@@ -269,6 +297,9 @@ var HarpoonManager = class {
         continue;
       }
       if (active.phase === "FLYING") {
+        if (active.projectile.isValid) {
+          orientHarpoon(active.projectile);
+        }
         const flightExpired = system.currentTick - active.startedAtTick > harpoonConfig.projectile.maxFlightTicks;
         const rangeExceeded = active.projectile.isValid && distance(active.launchLocation, active.projectile.location) > active.variant.maxRange;
         if (!active.projectile.isValid || flightExpired || rangeExceeded) {
@@ -293,7 +324,7 @@ var HarpoonManager = class {
     }
   }
   throwHarpoon(player, variant) {
-    const projectile = launchHarpoon(player);
+    const projectile = launchHarpoon(player, variant.projectileEntityId);
     this.activeHarpoons.set(player.id, {
       phase: "FLYING",
       player,

@@ -1,0 +1,30 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.geometry.harpoon",
+				"texture_width": 32,
+				"texture_height": 32,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "bb_main",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [-1, 0, 0], "size": [1, 24, 1], "uv": [0, 0]},
+						{"origin": [-2, 24, 0], "size": [3, 6, 1], "uv": [4, 0]},
+						{"origin": [-1, 30, 0], "size": [1, 2, 1], "uv": [12, 12]},
+						{"origin": [1, 23, 0], "size": [1, 5, 1], "uv": [4, 7]},
+						{"origin": [-3, 23, 0], "size": [1, 5, 1], "uv": [8, 7]},
+						{"origin": [-4, 21, 0], "size": [1, 5, 1], "uv": [12, 0]},
+						{"origin": [2, 21, 0], "size": [1, 5, 1], "uv": [12, 6]}
+					]
+				}
+			]
+		}
+	]
+}

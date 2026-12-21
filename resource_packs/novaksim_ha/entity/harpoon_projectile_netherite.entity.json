@@ -1,0 +1,20 @@
+{
+    "format_version":  "1.26.70",
+    "minecraft:client_entity":  {
+                                    "description":  {
+                                                        "identifier":  "novaksim_ha:harpoon_projectile_netherite",
+                                                        "materials":  {
+                                                                          "default":  "entity_alphatest"
+                                                                      },
+                                                        "textures":  {
+                                                                         "default":  "textures/entity/harpoon_netherite"
+                                                                     },
+                                                        "geometry":  {
+                                                                         "default":  "geometry.harpoon_projectile"
+                                                                     },
+                                                        "render_controllers":  [
+                                                                                   "controller.render.default"
+                                                                               ]
+                                                    }
+                                }
+}

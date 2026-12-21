@@ -1,0 +1,26 @@
+{
+  "resource_pack_name": "Harpoon Add-on Resource Pack",
+  "texture_data": {
+    "novaksim_ha:harpoon_netherite": {
+      "textures": ["textures/items/harpoon_netherite_icon"]
+    },
+    "novaksim_ha:harpoon": {
+      "textures": ["textures/items/harpoon_diamond_icon"]
+    },
+    "novaksim_ha:harpoon_iron": {
+      "textures": ["textures/items/harpoon_iron_icon"]
+    },
+    "novaksim_ha:harpoon_gold": {
+      "textures": ["textures/items/harpoon_gold_icon"]
+    },
+    "novaksim_ha:harpoon_copper": {
+      "textures": ["textures/items/harpoon_copper_icon"]
+    },
+    "novaksim_ha:harpoon_stone": {
+      "textures": ["textures/items/harpoon_stone_icon"]
+    },
+    "novaksim_ha:harpoon_wood": {
+      "textures": ["textures/items/harpoon_wood_icon"]
+    }
+  }
+}

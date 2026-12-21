@@ -9,7 +9,7 @@ import {
 import { harpoonConfig } from "../config";
 import type { HarpoonVariant } from "../config";
 import { distance } from "../utils/Vector3";
-import { createHarpoonAnchor, launchHarpoon } from "./Projectile";
+import { createHarpoonAnchor, launchHarpoon, orientHarpoon } from "./Projectile";
 import { applyPull } from "./PullMechanic";
 import { getRopeOrigin, renderRope } from "./RopeRenderer";
 
@@ -81,9 +81,10 @@ export class HarpoonManager {
     }
 
     const location = { ...event.location };
+    const rotation = event.projectile.getRotation();
     this.removeProjectile(event.projectile);
     this.projectileOwners.delete(event.projectile.id);
-    const anchor = createHarpoonAnchor(event.dimension, location);
+    const anchor = createHarpoonAnchor(event.dimension, location, active.variant.anchorEntityId, rotation);
     this.activeHarpoons.set(ownerId, {
       phase: "ATTACHED",
       player: active.player,
@@ -130,6 +131,10 @@ export class HarpoonManager {
       }
 
       if (active.phase === "FLYING") {
+        if (active.projectile.isValid) {
+          orientHarpoon(active.projectile);
+        }
+
         const flightExpired = system.currentTick - active.startedAtTick > harpoonConfig.projectile.maxFlightTicks;
         const rangeExceeded =
           active.projectile.isValid &&
@@ -162,7 +167,7 @@ export class HarpoonManager {
   }
 
   private throwHarpoon(player: Player, variant: HarpoonVariant): void {
-    const projectile = launchHarpoon(player);
+    const projectile = launchHarpoon(player, variant.projectileEntityId);
 
     this.activeHarpoons.set(player.id, {
       phase: "FLYING",

@@ -1,0 +1,28 @@
+{
+    "format_version":  "1.26.70",
+    "minecraft:entity":  {
+                             "description":  {
+                                                 "identifier":  "novaksim_ha:harpoon_projectile_stone",
+                                                 "is_spawnable":  false,
+                                                 "is_summonable":  true,
+                                                 "is_experimental":  false
+                                             },
+                             "components":  {
+                                                "minecraft:collision_box":  {
+                                                                                "width":  0.18,
+                                                                                "height":  0.18
+                                                                            },
+                                                "minecraft:physics":  {
+                                                                          "has_collision":  true,
+                                                                          "has_gravity":  true
+                                                                      },
+                                                "minecraft:projectile":  {
+                                                                             "gravity":  0.035,
+                                                                             "inertia":  0.99,
+                                                                             "liquid_inertia":  0.8,
+                                                                             "multiple_targets":  false,
+                                                                             "power":  1.8
+                                                                         }
+                                            }
+                         }
+}

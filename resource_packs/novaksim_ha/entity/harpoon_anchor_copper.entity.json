@@ -1,0 +1,20 @@
+{
+    "format_version":  "1.26.70",
+    "minecraft:client_entity":  {
+                                    "description":  {
+                                                        "identifier":  "novaksim_ha:harpoon_anchor_copper",
+                                                        "materials":  {
+                                                                          "default":  "entity_alphatest"
+                                                                      },
+                                                        "textures":  {
+                                                                         "default":  "textures/entity/harpoon_copper"
+                                                                     },
+                                                        "geometry":  {
+                                                                         "default":  "geometry.harpoon_projectile"
+                                                                     },
+                                                        "render_controllers":  [
+                                                                                   "controller.render.default"
+                                                                               ]
+                                                    }
+                                }
+}

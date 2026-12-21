@@ -1,0 +1,37 @@
+{
+    "format_version":  "1.20.30",
+    "minecraft:attachable":  {
+                                 "description":  {
+                                                     "identifier":  "novaksim_ha:harpoon",
+                                                     "item":  {
+                                                                  "novaksim_ha:harpoon":  "query.is_owner_identifier_any(\u0027minecraft:player\u0027)"
+                                                              },
+                                                     "materials":  {
+                                                                       "default":  "entity_alphatest"
+                                                                   },
+                                                     "textures":  {
+                                                                      "default":  "textures/entity/harpoon_diamond"
+                                                                  },
+                                                     "geometry":  {
+                                                                      "default":  "geometry.harpoon_item"
+                                                                  },
+                                                     "animations":  {
+                                                                        "hold_first_person":  "animation.steve_head.hold_first_person",
+                                                                        "hold_third_person":  "animation.steve_head.hold_third_person"
+                                                                    },
+                                                     "scripts":  {
+                                                                     "animate":  [
+                                                                                     {
+                                                                                         "hold_first_person":  "context.is_first_person == 1.0"
+                                                                                     },
+                                                                                     {
+                                                                                         "hold_third_person":  "context.is_first_person == 0.0"
+                                                                                     }
+                                                                                 ]
+                                                                 },
+                                                     "render_controllers":  [
+                                                                                "controller.render.item_default"
+                                                                            ]
+                                                 }
+                             }
+}

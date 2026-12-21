@@ -1,11 +1,11 @@
-import { Dimension, Entity, Player, Vector3 } from "@minecraft/server";
+import { Dimension, Entity, Player, Vector2, Vector3 } from "@minecraft/server";
 import { harpoonConfig } from "../config";
 import { add, normalize, scale } from "../utils/Vector3";
 
-export function launchHarpoon(player: Player): Entity {
+export function launchHarpoon(player: Player, projectileEntityId: string): Entity {
   const direction = normalize(player.getViewDirection());
   const spawnLocation = add(player.getHeadLocation(), scale(direction, harpoonConfig.projectile.spawnOffset));
-  const projectile = player.dimension.spawnEntity(harpoonConfig.projectileEntityId, spawnLocation);
+  const projectile = player.dimension.spawnEntity(projectileEntityId, spawnLocation);
   const projectileComponent = projectile.getComponent("minecraft:projectile");
 
   if (!projectileComponent) {
@@ -20,6 +20,7 @@ export function launchHarpoon(player: Player): Entity {
 
   try {
     projectileComponent.shoot(scale(direction, harpoonConfig.projectile.launchSpeed));
+    orientHarpoon(projectile);
   } catch (error) {
     projectile.remove();
     throw error;
@@ -28,6 +29,28 @@ export function launchHarpoon(player: Player): Entity {
   return projectile;
 }
 
-export function createHarpoonAnchor(dimension: Dimension, location: Vector3): Entity {
-  return dimension.spawnEntity(harpoonConfig.anchorEntityId, location);
+export function createHarpoonAnchor(
+  dimension: Dimension,
+  location: Vector3,
+  anchorEntityId: string,
+  rotation: Vector2
+): Entity {
+  const anchor = dimension.spawnEntity(anchorEntityId, location);
+  anchor.setRotation(rotation);
+  return anchor;
+}
+
+export function orientHarpoon(projectile: Entity): void {
+  const velocity = projectile.getVelocity();
+  const horizontalSpeed = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
+
+  if (horizontalSpeed === 0 && velocity.y === 0) {
+    return;
+  }
+
+  const degrees = 180 / Math.PI;
+  projectile.setRotation({
+    x: -Math.atan2(velocity.y, horizontalSpeed) * degrees,
+    y: Math.atan2(-velocity.x, velocity.z) * degrees,
+  });
 }

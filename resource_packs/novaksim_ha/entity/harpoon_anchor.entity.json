@@ -7,10 +7,10 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/trident"
+        "default": "textures/entity/harpoon_diamond"
       },
       "geometry": {
-        "default": "geometry.trident"
+        "default": "geometry.harpoon_projectile"
       },
       "render_controllers": [
         "controller.render.default"

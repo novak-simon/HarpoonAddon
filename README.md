@@ -44,10 +44,14 @@ npx --yes @minecraft/creator-tools@0.23.1 export addon -i . -o .\dist\packages
 | Stone | 14 blocks | 0.42 |
 | Wood | 6 blocks | 0.32 |
 
-Diamond, Iron, Gold, Copper, Stone, and Wooden Harpoons use the same shaped recipe: the material goes in the top-middle and middle-left/middle-right slots; String goes in the middle-middle and bottom-middle slots. Use Diamonds, Iron Ingots, Gold Ingots, Copper Ingots, Cobblestone, and Oak Planks respectively. Upgrade a Diamond Harpoon to Netherite in a Smithing Table with a Netherite Upgrade Smithing Template and a Netherite Ingot. All variants currently share the vanilla trident icon and projectile appearance as placeholders.
+Diamond, Iron, Gold, Copper, Stone, and Wooden Harpoons use the same shaped recipe: the material goes in the top-middle and middle-left/middle-right slots; String goes in the middle-middle and bottom-middle slots. Use Diamonds, Iron Ingots, Gold Ingots, Copper Ingots, Cobblestone, and Oak Planks respectively. Upgrade a Diamond Harpoon to Netherite in a Smithing Table with a Netherite Upgrade Smithing Template and a Netherite Ingot. Each tier has its own hotbar icon, held-item attachable, projectile, and anchor texture.
+
+## Models and textures
+
+The Blockbench export is `resource_packs/novaksim_ha/models/entity/harpoon.geo.json`. The held-item and in-flight geometry files are derived from it: `harpoon_item.geo.json` binds the model to the active hand, while `harpoon_projectile.geo.json` rotates its long axis onto the projectile's forward axis. If you re-export changed geometry from Blockbench, update those two derived files as well. Tier textures are in `textures/entity/`; hotbar icons are in `textures/items/`.
 
 ## In-game testing
 
 Export the add-on, then open the generated `.mcaddon` to import it into Minecraft. Create a test world and enable both packs. The current projectile definition does not use `isolated_physics`, the projectile property documented as requiring the **Custom Projectiles** experiment, so leave creator experiments off for this test. All variants are in the creative Equipment category. Use `/give @s novaksim_ha:harpoon_<tier> 1` for the non-diamond variants; the Diamond Harpoon ID is `novaksim_ha:harpoon`.
 
-Test block hits, rope visibility and endpoint tracking, winch acceleration and vertical movement, arrival stopping, cancellation, and reuse. This prototype has only been build- and pack-validated; gameplay and compatibility with Bedrock 26.71 still need in-game verification.
+Test the hotbar icons and held model in first and third person, projectile orientation while throwing upward/downward/sideways, tier-specific projectile/anchor textures, block hits, rope visibility and endpoint tracking, winch acceleration and vertical movement, arrival stopping, cancellation, and reuse. This prototype has only been build- and pack-validated; gameplay and compatibility with Bedrock 26.71 still need in-game verification.

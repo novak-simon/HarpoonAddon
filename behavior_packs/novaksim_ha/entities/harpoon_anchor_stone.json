@@ -1,0 +1,21 @@
+{
+    "format_version":  "1.26.70",
+    "minecraft:entity":  {
+                             "description":  {
+                                                 "identifier":  "novaksim_ha:harpoon_anchor_stone",
+                                                 "is_spawnable":  false,
+                                                 "is_summonable":  true,
+                                                 "is_experimental":  false
+                                             },
+                             "components":  {
+                                                "minecraft:collision_box":  {
+                                                                                "width":  0.1,
+                                                                                "height":  0.1
+                                                                            },
+                                                "minecraft:physics":  {
+                                                                          "has_collision":  false,
+                                                                          "has_gravity":  false
+                                                                      }
+                                            }
+                         }
+}
