@@ -9,7 +9,10 @@ var harpoonConfig = {
     airInertia: 0.99,
     liquidInertia: 0.8,
     spawnOffset: 0.55,
-    maxFlightTicks: 120
+    maxFlightTicks: 120,
+    // The exported model is 32 units long (two blocks); keep only its tip inside the hit block.
+    anchorModelLength: 2,
+    anchorTipInset: 0.08
   },
   pull: {
     acceleration: 0.09,
@@ -162,6 +165,17 @@ function orientHarpoon(projectile) {
     y: Math.atan2(-velocity.x, velocity.z) * degrees
   });
 }
+function getHarpoonDirection(rotation) {
+  const radians = Math.PI / 180;
+  const pitch = rotation.x * radians;
+  const yaw = rotation.y * radians;
+  const horizontalScale = Math.cos(pitch);
+  return {
+    x: -Math.sin(yaw) * horizontalScale,
+    y: -Math.sin(pitch),
+    z: Math.cos(yaw) * horizontalScale
+  };
+}
 
 // ct:/harpoon/PullMechanic.ts
 function applyPull(player, target, elapsedTicks, maximumVelocity) {
@@ -258,9 +272,16 @@ var HarpoonManager = class {
     }
     const location = { ...event.location };
     const rotation = event.projectile.getRotation();
+    const anchorOrigin = subtract(
+      location,
+      scale(
+        getHarpoonDirection(rotation),
+        harpoonConfig.projectile.anchorModelLength - harpoonConfig.projectile.anchorTipInset
+      )
+    );
     this.removeProjectile(event.projectile);
     this.projectileOwners.delete(event.projectile.id);
-    const anchor = createHarpoonAnchor(event.dimension, location, active.variant.anchorEntityId, rotation);
+    const anchor = createHarpoonAnchor(event.dimension, anchorOrigin, active.variant.anchorEntityId, rotation);
     this.activeHarpoons.set(ownerId, {
       phase: "ATTACHED",
       player: active.player,

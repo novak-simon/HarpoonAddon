@@ -54,3 +54,16 @@ export function orientHarpoon(projectile: Entity): void {
     y: Math.atan2(-velocity.x, velocity.z) * degrees,
   });
 }
+
+export function getHarpoonDirection(rotation: Vector2): Vector3 {
+  const radians = Math.PI / 180;
+  const pitch = rotation.x * radians;
+  const yaw = rotation.y * radians;
+  const horizontalScale = Math.cos(pitch);
+
+  return {
+    x: -Math.sin(yaw) * horizontalScale,
+    y: -Math.sin(pitch),
+    z: Math.cos(yaw) * horizontalScale,
+  };
+}

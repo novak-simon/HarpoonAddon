@@ -17,7 +17,13 @@
       "geometry": {
         "default": "geometry.harpoon_item"
       },
-      "render_controllers": ["controller.render.item_default"]
+      "render_controllers": ["controller.render.item_default"],
+      "animations": {
+        "held": "animation.novaksim_ha.harpoon_held_item"
+      },
+      "scripts": {
+        "animate": ["held"]
+      }
     }
   }
 }

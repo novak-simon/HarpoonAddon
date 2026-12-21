@@ -6,6 +6,9 @@ export const harpoonConfig = {
     liquidInertia: 0.8,
     spawnOffset: 0.55,
     maxFlightTicks: 120,
+    // The exported model is 32 units long (two blocks); keep only its tip inside the hit block.
+    anchorModelLength: 2,
+    anchorTipInset: 0.08,
   },
   pull: {
     acceleration: 0.09,

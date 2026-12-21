@@ -8,8 +8,8 @@ import {
 } from "@minecraft/server";
 import { harpoonConfig } from "../config";
 import type { HarpoonVariant } from "../config";
-import { distance } from "../utils/Vector3";
-import { createHarpoonAnchor, launchHarpoon, orientHarpoon } from "./Projectile";
+import { distance, scale, subtract } from "../utils/Vector3";
+import { createHarpoonAnchor, getHarpoonDirection, launchHarpoon, orientHarpoon } from "./Projectile";
 import { applyPull } from "./PullMechanic";
 import { getRopeOrigin, renderRope } from "./RopeRenderer";
 
@@ -82,9 +82,17 @@ export class HarpoonManager {
 
     const location = { ...event.location };
     const rotation = event.projectile.getRotation();
+    // Place the model's origin behind the impact so its tip, rather than its base, enters the block.
+    const anchorOrigin = subtract(
+      location,
+      scale(
+        getHarpoonDirection(rotation),
+        harpoonConfig.projectile.anchorModelLength - harpoonConfig.projectile.anchorTipInset
+      )
+    );
     this.removeProjectile(event.projectile);
     this.projectileOwners.delete(event.projectile.id);
-    const anchor = createHarpoonAnchor(event.dimension, location, active.variant.anchorEntityId, rotation);
+    const anchor = createHarpoonAnchor(event.dimension, anchorOrigin, active.variant.anchorEntityId, rotation);
     this.activeHarpoons.set(ownerId, {
       phase: "ATTACHED",
       player: active.player,
