@@ -259,10 +259,10 @@
       },
       "animation.size": {
         "instanceCount": 1,
-        "total": 162,
-        "max": 162,
-        "min": 162,
-        "average": 162
+        "total": 161,
+        "max": 161,
+        "min": 161,
+        "average": 161
       },
       "animation.lines": {
         "instanceCount": 1,
@@ -985,8 +985,8 @@
     "internalProcessingErrorSummary": "",
     "warningSummary": "",
     "testFailSummary": "",
-    "infoGenerationTime": 851,
-    "endToEndGenerationTime": 955,
+    "infoGenerationTime": 1127,
+    "endToEndGenerationTime": 1274,
     "reds": 24115,
     "summary": {
       "BASEGAMEVER": {
@@ -3469,10 +3469,10 @@
       "fs": {
         "size": {
           "instanceCount": 1,
-          "total": 162,
-          "max": 162,
-          "min": 162,
-          "average": 162
+          "total": 161,
+          "max": 161,
+          "min": 161,
+          "average": 161
         },
         "lines": {
           "instanceCount": 1,
