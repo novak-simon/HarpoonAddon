@@ -2,7 +2,7 @@ import { Player, Vector3 } from "@minecraft/server";
 import { harpoonConfig } from "../config";
 import { magnitude, normalize, scale, subtract } from "../utils/Vector3";
 
-export function applyPull(player: Player, target: Vector3, elapsedTicks: number): boolean {
+export function applyPull(player: Player, target: Vector3, elapsedTicks: number, maximumVelocity: number): boolean {
   const playerOrigin = {
     x: player.location.x,
     y: player.location.y + harpoonConfig.pull.playerAnchorHeight,
@@ -36,7 +36,7 @@ export function applyPull(player: Player, target: Vector3, elapsedTicks: number)
   }
 
   const direction = normalize(subtract(target, playerOrigin));
-  const speed = Math.min(harpoonConfig.pull.acceleration * elapsedTicks, harpoonConfig.pull.maximumVelocity);
+  const speed = Math.min(harpoonConfig.pull.acceleration * elapsedTicks, maximumVelocity);
   const pullImpulse = scale(direction, speed);
 
   player.clearVelocity();

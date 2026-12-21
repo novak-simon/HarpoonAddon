@@ -32,8 +32,22 @@ npx --yes @minecraft/creator-tools@0.23.1 export addon -i . -o .\dist\packages
 - While winching, movement is guided directly toward the anchor; the script clears current velocity and applies a gravity-compensating pull. The stable API cannot disable player gravity itself.
 - On arrival, the player receives a configurable forward-and-upward mantle impulse to help get onto the ledge.
 
+## Harpoon variants
+
+| Variant | Maximum range | Maximum pull speed |
+| --- | ---: | ---: |
+| Netherite | 64 blocks | 0.90 |
+| Diamond | 48 blocks | 0.72 |
+| Iron | 36 blocks | 0.62 |
+| Gold | 30 blocks | 0.78 |
+| Copper | 24 blocks | 0.52 |
+| Stone | 14 blocks | 0.42 |
+| Wood | 6 blocks | 0.32 |
+
+Diamond, Iron, Gold, Copper, Stone, and Wooden Harpoons use the same shaped recipe: the material goes in the top-middle and middle-left/middle-right slots; String goes in the middle-middle and bottom-middle slots. Use Diamonds, Iron Ingots, Gold Ingots, Copper Ingots, Stone, and Oak Planks respectively. Upgrade a Diamond Harpoon to Netherite in a Smithing Table with a Netherite Upgrade Smithing Template and a Netherite Ingot. All variants currently share the vanilla trident icon and projectile appearance as placeholders.
+
 ## In-game testing
 
-Export the add-on, then open the generated `.mcaddon` to import it into Minecraft. Create a test world and enable both packs. The current projectile definition does not use `isolated_physics`, the projectile property documented as requiring the **Custom Projectiles** experiment, so leave creator experiments off for this test. The harpoon is available in the creative Equipment category or with `/give @s novaksim_ha:harpoon 1`.
+Export the add-on, then open the generated `.mcaddon` to import it into Minecraft. Create a test world and enable both packs. The current projectile definition does not use `isolated_physics`, the projectile property documented as requiring the **Custom Projectiles** experiment, so leave creator experiments off for this test. All variants are in the creative Equipment category. Use `/give @s novaksim_ha:harpoon_<tier> 1` for the non-diamond variants; the Diamond Harpoon ID is `novaksim_ha:harpoon`.
 
 Test block hits, rope visibility and endpoint tracking, winch acceleration and vertical movement, arrival stopping, cancellation, and reuse. This prototype has only been build- and pack-validated; gameplay and compatibility with Bedrock 26.71 still need in-game verification.

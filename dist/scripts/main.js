@@ -3,7 +3,6 @@ import { system as system2, world } from "@minecraft/server";
 
 // ct:/config.ts
 var harpoonConfig = {
-  itemId: "novaksim_ha:harpoon",
   projectileEntityId: "novaksim_ha:harpoon_projectile",
   anchorEntityId: "novaksim_ha:harpoon_anchor",
   projectile: {
@@ -12,12 +11,10 @@ var harpoonConfig = {
     airInertia: 0.99,
     liquidInertia: 0.8,
     spawnOffset: 0.55,
-    maxFlightTicks: 120,
-    maxRange: 48
+    maxFlightTicks: 120
   },
   pull: {
     acceleration: 0.09,
-    maximumVelocity: 0.72,
     stopDistance: 1.5,
     gravityCompensation: 0.08,
     mantleForwardImpulse: 0.55,
@@ -31,6 +28,46 @@ var harpoonConfig = {
     spacing: 0.75
   }
 };
+var harpoonVariants = [
+  {
+    itemId: "novaksim_ha:harpoon_netherite",
+    maxRange: 64,
+    maximumVelocity: 0.9
+  },
+  {
+    itemId: "novaksim_ha:harpoon",
+    maxRange: 48,
+    maximumVelocity: 0.72
+  },
+  {
+    itemId: "novaksim_ha:harpoon_iron",
+    maxRange: 36,
+    maximumVelocity: 0.62
+  },
+  {
+    itemId: "novaksim_ha:harpoon_gold",
+    maxRange: 30,
+    maximumVelocity: 0.78
+  },
+  {
+    itemId: "novaksim_ha:harpoon_copper",
+    maxRange: 24,
+    maximumVelocity: 0.52
+  },
+  {
+    itemId: "novaksim_ha:harpoon_stone",
+    maxRange: 14,
+    maximumVelocity: 0.42
+  },
+  {
+    itemId: "novaksim_ha:harpoon_wood",
+    maxRange: 6,
+    maximumVelocity: 0.32
+  }
+];
+function getHarpoonVariant(itemId) {
+  return harpoonVariants.find((variant) => variant.itemId === itemId);
+}
 
 // ct:/harpoon/HarpoonManager.ts
 import {
@@ -100,7 +137,7 @@ function createHarpoonAnchor(dimension, location) {
 }
 
 // ct:/harpoon/PullMechanic.ts
-function applyPull(player, target, elapsedTicks) {
+function applyPull(player, target, elapsedTicks, maximumVelocity) {
   const playerOrigin = {
     x: player.location.x,
     y: player.location.y + harpoonConfig.pull.playerAnchorHeight,
@@ -128,7 +165,7 @@ function applyPull(player, target, elapsedTicks) {
     return true;
   }
   const direction = normalize(subtract(target, playerOrigin));
-  const speed = Math.min(harpoonConfig.pull.acceleration * elapsedTicks, harpoonConfig.pull.maximumVelocity);
+  const speed = Math.min(harpoonConfig.pull.acceleration * elapsedTicks, maximumVelocity);
   const pullImpulse = scale(direction, speed);
   player.clearVelocity();
   player.applyImpulse({
@@ -164,10 +201,10 @@ function renderRope(dimension, start, end) {
 var HarpoonManager = class {
   activeHarpoons = /* @__PURE__ */ new Map();
   projectileOwners = /* @__PURE__ */ new Map();
-  handleUse(player) {
+  handleUse(player, variant) {
     const active = this.activeHarpoons.get(player.id);
     if (!active) {
-      this.throwHarpoon(player);
+      this.throwHarpoon(player, variant);
       return;
     }
     if (active.phase === "ATTACHED") {
@@ -201,7 +238,8 @@ var HarpoonManager = class {
       player: active.player,
       anchor,
       location,
-      dimensionId: event.dimension.id
+      dimensionId: event.dimension.id,
+      variant: active.variant
     });
   }
   handleEntityHit(event) {
@@ -232,14 +270,19 @@ var HarpoonManager = class {
       }
       if (active.phase === "FLYING") {
         const flightExpired = system.currentTick - active.startedAtTick > harpoonConfig.projectile.maxFlightTicks;
-        const rangeExceeded = active.projectile.isValid && distance(active.launchLocation, active.projectile.location) > harpoonConfig.projectile.maxRange;
+        const rangeExceeded = active.projectile.isValid && distance(active.launchLocation, active.projectile.location) > active.variant.maxRange;
         if (!active.projectile.isValid || flightExpired || rangeExceeded) {
           this.finish(ownerId, active);
         }
       } else if (!active.anchor.isValid) {
         this.activeHarpoons.delete(ownerId);
       } else {
-        if (active.phase === "PULLING" && applyPull(active.player, active.location, system.currentTick - active.startedAtTick + 1)) {
+        if (active.phase === "PULLING" && applyPull(
+          active.player,
+          active.location,
+          system.currentTick - active.startedAtTick + 1,
+          active.variant.maximumVelocity
+        )) {
           this.finish(ownerId, active);
           continue;
         }
@@ -249,12 +292,13 @@ var HarpoonManager = class {
       }
     }
   }
-  throwHarpoon(player) {
+  throwHarpoon(player, variant) {
     const projectile = launchHarpoon(player);
     this.activeHarpoons.set(player.id, {
       phase: "FLYING",
       player,
       projectile,
+      variant,
       launchLocation: { ...projectile.location },
       dimensionId: player.dimension.id,
       startedAtTick: system.currentTick
@@ -280,15 +324,17 @@ var HarpoonManager = class {
 // ct:/main.ts
 var harpoonManager = new HarpoonManager();
 world.beforeEvents.itemUse.subscribe((event) => {
-  if (event.itemStack.typeId === harpoonConfig.itemId) {
-    event.cancel = true;
-    const player = event.source;
-    system2.run(() => {
-      if (player.isValid) {
-        harpoonManager.handleUse(player);
-      }
-    });
+  const variant = getHarpoonVariant(event.itemStack.typeId);
+  if (!variant) {
+    return;
   }
+  event.cancel = true;
+  const player = event.source;
+  system2.run(() => {
+    if (player.isValid) {
+      harpoonManager.handleUse(player, variant);
+    }
+  });
 });
 world.afterEvents.projectileHitBlock.subscribe((event) => {
   harpoonManager.handleBlockHit(event);

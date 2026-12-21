@@ -7,6 +7,7 @@ import {
   Vector3,
 } from "@minecraft/server";
 import { harpoonConfig } from "../config";
+import type { HarpoonVariant } from "../config";
 import { distance } from "../utils/Vector3";
 import { createHarpoonAnchor, launchHarpoon } from "./Projectile";
 import { applyPull } from "./PullMechanic";
@@ -16,6 +17,7 @@ type FlyingHarpoon = {
   phase: "FLYING";
   player: Player;
   projectile: Entity;
+  variant: HarpoonVariant;
   launchLocation: Vector3;
   dimensionId: string;
   startedAtTick: number;
@@ -26,6 +28,7 @@ type HarpoonConnection = {
   anchor: Entity;
   location: Vector3;
   dimensionId: string;
+  variant: HarpoonVariant;
 };
 
 type AttachedHarpoon = HarpoonConnection & {
@@ -43,11 +46,11 @@ export class HarpoonManager {
   private readonly activeHarpoons = new Map<string, ActiveHarpoon>();
   private readonly projectileOwners = new Map<string, string>();
 
-  handleUse(player: Player): void {
+  handleUse(player: Player, variant: HarpoonVariant): void {
     const active = this.activeHarpoons.get(player.id);
 
     if (!active) {
-      this.throwHarpoon(player);
+      this.throwHarpoon(player, variant);
       return;
     }
 
@@ -87,6 +90,7 @@ export class HarpoonManager {
       anchor,
       location,
       dimensionId: event.dimension.id,
+      variant: active.variant,
     });
   }
 
@@ -129,7 +133,7 @@ export class HarpoonManager {
         const flightExpired = system.currentTick - active.startedAtTick > harpoonConfig.projectile.maxFlightTicks;
         const rangeExceeded =
           active.projectile.isValid &&
-          distance(active.launchLocation, active.projectile.location) > harpoonConfig.projectile.maxRange;
+          distance(active.launchLocation, active.projectile.location) > active.variant.maxRange;
 
         if (!active.projectile.isValid || flightExpired || rangeExceeded) {
           this.finish(ownerId, active);
@@ -139,7 +143,12 @@ export class HarpoonManager {
       } else {
         if (
           active.phase === "PULLING" &&
-          applyPull(active.player, active.location, system.currentTick - active.startedAtTick + 1)
+          applyPull(
+            active.player,
+            active.location,
+            system.currentTick - active.startedAtTick + 1,
+            active.variant.maximumVelocity
+          )
         ) {
           this.finish(ownerId, active);
           continue;
@@ -152,13 +161,14 @@ export class HarpoonManager {
     }
   }
 
-  private throwHarpoon(player: Player): void {
+  private throwHarpoon(player: Player, variant: HarpoonVariant): void {
     const projectile = launchHarpoon(player);
 
     this.activeHarpoons.set(player.id, {
       phase: "FLYING",
       player,
       projectile,
+      variant,
       launchLocation: { ...projectile.location },
       dimensionId: player.dimension.id,
       startedAtTick: system.currentTick,

@@ -15,12 +15,12 @@
     "entityTypeResourceCount": 0,
     "behaviorPackAnimationCount": 0,
     "behaviorPackAnimationControllerCount": 0,
-    "overallSize": 17162,
-    "fileCounts": 12,
-    "folderCounts": 10,
-    "contentSize": 17162,
-    "contentFileCounts": 12,
-    "contentFolderCounts": 8,
+    "overallSize": 23241,
+    "fileCounts": 25,
+    "folderCounts": 11,
+    "contentSize": 23241,
+    "contentFileCounts": 25,
+    "contentFolderCounts": 9,
     "fileCount": 0,
     "minBehaviorPackMinEngineVersion": 0,
     "minResourcePackMinEngineVersion": 0,
@@ -44,6 +44,7 @@
       "JavaScript",
       "Language translations",
       "Particle",
+      "Recipe",
       "Resource pack folder",
       "Resource pack manifest"
     ],
@@ -110,8 +111,8 @@
     "internalProcessingErrorSummary": "",
     "warningSummary": "",
     "testFailSummary": "",
-    "infoGenerationTime": 165,
-    "endToEndGenerationTime": 274,
+    "infoGenerationTime": 158,
+    "endToEndGenerationTime": 277,
     "summary": {
       "CADDONIREQ": {
         "1": {
@@ -250,37 +251,37 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 101,
-      "d": 17162
+      "d": 23241
     },
     {
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 102,
-      "d": 12
+      "d": 25
     },
     {
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 103,
-      "d": 10
+      "d": 11
     },
     {
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 104,
-      "d": 17162
+      "d": 23241
     },
     {
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 105,
-      "d": 12
+      "d": 25
     },
     {
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 106,
-      "d": 8
+      "d": 9
     },
     {
       "iTp": 1,

@@ -1,20 +1,24 @@
 import { system, world } from "@minecraft/server";
-import { harpoonConfig } from "./config";
+import { getHarpoonVariant } from "./config";
 import { HarpoonManager } from "./harpoon/HarpoonManager";
 
 const harpoonManager = new HarpoonManager();
 
 world.beforeEvents.itemUse.subscribe((event) => {
-  if (event.itemStack.typeId === harpoonConfig.itemId) {
-    event.cancel = true;
-    const player = event.source;
+  const variant = getHarpoonVariant(event.itemStack.typeId);
 
-    system.run(() => {
-      if (player.isValid) {
-        harpoonManager.handleUse(player);
-      }
-    });
+  if (!variant) {
+    return;
   }
+
+  event.cancel = true;
+  const player = event.source;
+
+  system.run(() => {
+    if (player.isValid) {
+      harpoonManager.handleUse(player, variant);
+    }
+  });
 });
 
 world.afterEvents.projectileHitBlock.subscribe((event) => {
