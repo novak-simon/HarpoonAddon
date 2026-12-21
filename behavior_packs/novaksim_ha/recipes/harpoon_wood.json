@@ -6,6 +6,11 @@
     },
     "tags": ["crafting_table"],
     "pattern": [" P ", "PSP", " S "],
+    "unlock": [
+      {
+        "item": "minecraft:oak_planks"
+      }
+    ],
     "key": {
       "P": {
         "item": "minecraft:oak_planks"

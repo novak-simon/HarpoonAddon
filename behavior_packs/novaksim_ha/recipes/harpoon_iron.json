@@ -6,6 +6,11 @@
     },
     "tags": ["crafting_table"],
     "pattern": [" I ", "ISI", " S "],
+    "unlock": [
+      {
+        "item": "minecraft:iron_ingot"
+      }
+    ],
     "key": {
       "I": {
         "item": "minecraft:iron_ingot"

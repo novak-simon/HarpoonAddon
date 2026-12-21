@@ -6,6 +6,11 @@
     },
     "tags": ["crafting_table"],
     "pattern": [" C ", "CSC", " S "],
+    "unlock": [
+      {
+        "item": "minecraft:copper_ingot"
+      }
+    ],
     "key": {
       "C": {
         "item": "minecraft:copper_ingot"

@@ -6,6 +6,11 @@
     },
     "tags": ["crafting_table"],
     "pattern": [" G ", "GSG", " S "],
+    "unlock": [
+      {
+        "item": "minecraft:gold_ingot"
+      }
+    ],
     "key": {
       "G": {
         "item": "minecraft:gold_ingot"

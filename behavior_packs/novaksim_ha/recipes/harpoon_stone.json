@@ -6,6 +6,11 @@
     },
     "tags": ["crafting_table"],
     "pattern": [" S ", "SXS", " X "],
+    "unlock": [
+      {
+        "item": "minecraft:stone"
+      }
+    ],
     "key": {
       "S": {
         "item": "minecraft:stone"
