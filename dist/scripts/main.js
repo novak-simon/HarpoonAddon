@@ -20,6 +20,8 @@ var harpoonConfig = {
     maximumVelocity: 0.72,
     stopDistance: 1.5,
     gravityCompensation: 0.08,
+    mantleForwardImpulse: 0.32,
+    mantleUpwardImpulse: 0.48,
     playerAnchorHeight: 0.9
   },
   rope: {
@@ -107,6 +109,22 @@ function applyPull(player, target, elapsedTicks) {
   const distanceToTarget = magnitude(subtract(target, playerOrigin));
   if (distanceToTarget <= harpoonConfig.pull.stopDistance) {
     player.clearVelocity();
+    const horizontalDirection = normalize({
+      x: target.x - player.location.x,
+      y: 0,
+      z: target.z - player.location.z
+    });
+    const viewDirection = player.getViewDirection();
+    const mantleDirection = horizontalDirection.x === 0 && horizontalDirection.z === 0 ? normalize({
+      x: viewDirection.x,
+      y: 0,
+      z: viewDirection.z
+    }) : horizontalDirection;
+    player.applyImpulse({
+      x: mantleDirection.x * harpoonConfig.pull.mantleForwardImpulse,
+      y: harpoonConfig.pull.mantleUpwardImpulse,
+      z: mantleDirection.z * harpoonConfig.pull.mantleForwardImpulse
+    });
     return true;
   }
   const direction = normalize(subtract(target, playerOrigin));

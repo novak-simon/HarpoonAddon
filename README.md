@@ -30,6 +30,7 @@ npx --yes @minecraft/creator-tools@0.23.1 export addon -i . -o .\dist\packages
 - Use it once more while being pulled to cancel and retrieve it.
 - The harpoon remains in your inventory after use.
 - While winching, movement is guided directly toward the anchor; the script clears current velocity and applies a gravity-compensating pull. The stable API cannot disable player gravity itself.
+- On arrival, the player receives a configurable forward-and-upward mantle impulse to help get onto the ledge.
 
 ## In-game testing
 
