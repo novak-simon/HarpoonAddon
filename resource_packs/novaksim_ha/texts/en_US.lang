@@ -5,3 +5,4 @@ item.novaksim_ha:harpoon_gold=Gold Harpoon
 item.novaksim_ha:harpoon_copper=Copper Harpoon
 item.novaksim_ha:harpoon_stone=Stone Harpoon
 item.novaksim_ha:harpoon_wood=Wooden Harpoon
+action.interact.novaksim_ha.harpoon_pull=Pull

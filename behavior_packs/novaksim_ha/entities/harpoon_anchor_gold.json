@@ -15,6 +15,15 @@
                                                 "minecraft:physics":  {
                                                                           "has_collision":  false,
                                                                           "has_gravity":  false
+                                                                      },
+                                                                      "minecraft:interact": {
+                                                                          "interactions": [
+                                                                            {
+                                                                              "interact_text": "action.interact.novaksim_ha.harpoon_pull",
+                                                                              "swing": false,
+                                                                              "use_item": false
+                                                                            }
+                                                                          ]
                                                                       }
                                             }
                          }

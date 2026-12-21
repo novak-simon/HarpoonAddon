@@ -5,3 +5,4 @@ item.novaksim_ha:harpoon_gold=Zlatá Harpuna
 item.novaksim_ha:harpoon_copper=Měděná Harpuna
 item.novaksim_ha:harpoon_stone=Kamenná Harpuna
 item.novaksim_ha:harpoon_wood=Dřevěná Harpuna
+action.interact.novaksim_ha.harpoon_pull=Přitáhnout

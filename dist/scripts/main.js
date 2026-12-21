@@ -1,5 +1,5 @@
 // ct:/main.ts
-import { EntitySwingSource, system as system2, world } from "@minecraft/server";
+import { system as system2, world } from "@minecraft/server";
 
 // ct:/config.ts
 var harpoonConfig = {
@@ -230,25 +230,23 @@ function renderRope(dimension, start, end) {
 var HarpoonManager = class {
   activeHarpoons = /* @__PURE__ */ new Map();
   projectileOwners = /* @__PURE__ */ new Map();
-  handleRightClick(player, variant, selectedSlotIndex) {
+  handleUse(player, variant, selectedSlotIndex) {
     const active = this.activeHarpoons.get(player.id);
     if (!active) {
       this.throwHarpoon(player, variant);
       this.damageItemOnThrow(player, variant.itemId, selectedSlotIndex);
       return;
     }
-    if (active.phase === "ATTACHED" || active.phase === "PULLING") {
+    if (active.phase === "ATTACHED") {
+      this.startPulling(player.id, active);
+    } else if (active.phase === "PULLING") {
       this.finish(player.id, active);
     }
   }
-  handleLeftClick(player) {
+  handleAnchorInteraction(player, anchor) {
     const active = this.activeHarpoons.get(player.id);
-    if (active?.phase === "ATTACHED") {
-      this.activeHarpoons.set(player.id, {
-        ...active,
-        phase: "PULLING",
-        startedAtTick: system.currentTick
-      });
+    if (active?.phase === "ATTACHED" && active.anchor.id === anchor.id) {
+      this.startPulling(player.id, active);
     }
   }
   handleBlockHit(event) {
@@ -365,6 +363,13 @@ var HarpoonManager = class {
     durability.damage = nextDamage;
     container.setItem(slotIndex, itemStack);
   }
+  startPulling(ownerId, active) {
+    this.activeHarpoons.set(ownerId, {
+      ...active,
+      phase: "PULLING",
+      startedAtTick: system.currentTick
+    });
+  }
   finish(ownerId, active) {
     if (active.phase === "FLYING") {
       this.projectileOwners.delete(active.projectile.id);
@@ -393,18 +398,12 @@ world.beforeEvents.itemUse.subscribe((event) => {
   const selectedSlotIndex = player.selectedSlotIndex;
   system2.run(() => {
     if (player.isValid) {
-      harpoonManager.handleRightClick(player, variant, selectedSlotIndex);
+      harpoonManager.handleUse(player, variant, selectedSlotIndex);
     }
   });
 });
-world.afterEvents.playerSwingStart.subscribe((event) => {
-  if (event.swingSource !== EntitySwingSource.Attack && event.swingSource !== EntitySwingSource.Mine) {
-    return;
-  }
-  const variant = getHarpoonVariant(event.heldItemStack?.typeId ?? "");
-  if (variant) {
-    harpoonManager.handleLeftClick(event.player);
-  }
+world.afterEvents.playerInteractWithEntity.subscribe((event) => {
+  harpoonManager.handleAnchorInteraction(event.player, event.target);
 });
 world.afterEvents.projectileHitBlock.subscribe((event) => {
   harpoonManager.handleBlockHit(event);

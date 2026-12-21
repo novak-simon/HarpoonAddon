@@ -1,4 +1,4 @@
-import { EntitySwingSource, system, world } from "@minecraft/server";
+import { system, world } from "@minecraft/server";
 import { getHarpoonVariant } from "./config";
 import { HarpoonManager } from "./harpoon/HarpoonManager";
 
@@ -17,20 +17,13 @@ world.beforeEvents.itemUse.subscribe((event) => {
 
   system.run(() => {
     if (player.isValid) {
-      harpoonManager.handleRightClick(player, variant, selectedSlotIndex);
+      harpoonManager.handleUse(player, variant, selectedSlotIndex);
     }
   });
 });
 
-world.afterEvents.playerSwingStart.subscribe((event) => {
-  if (event.swingSource !== EntitySwingSource.Attack && event.swingSource !== EntitySwingSource.Mine) {
-    return;
-  }
-
-  const variant = getHarpoonVariant(event.heldItemStack?.typeId ?? "");
-  if (variant) {
-    harpoonManager.handleLeftClick(event.player);
-  }
+world.afterEvents.playerInteractWithEntity.subscribe((event) => {
+  harpoonManager.handleAnchorInteraction(event.player, event.target);
 });
 
 world.afterEvents.projectileHitBlock.subscribe((event) => {
