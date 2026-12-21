@@ -48,7 +48,7 @@ Diamond, Iron, Gold, Copper, Stone, and Wooden Harpoons use the same shaped reci
 
 ## Models and textures
 
-The Blockbench export is `resource_packs/novaksim_ha/models/entity/harpoon.geo.json`. The held-item and in-flight geometry files are derived from it: `harpoon_item.geo.json` uses the 1.16 geometry format for hand-slot binding, with an animation that scales and angles it for the hand; `harpoon_projectile.geo.json` aligns its long axis with the projectile's forward axis. If you re-export changed geometry from Blockbench, update those two derived files as well. Tier textures are in `textures/entity/`; hotbar icons are in `textures/items/`.
+The Blockbench export is `resource_packs/novaksim_ha/models/entity/harpoon.geo.json`. The held-item and in-flight geometry files are derived from it: `harpoon_item.geo.json` uses the 1.16 geometry format for hand-slot binding, with an animation that scales and offsets it for the hand; `harpoon_projectile.geo.json` puts the tip at the origin and aligns its long axis with the projectile's forward axis. If you re-export changed geometry from Blockbench, update those two derived files as well. Tier textures are in `textures/entity/`; hotbar icons are in `textures/items/`.
 
 ## In-game testing
 

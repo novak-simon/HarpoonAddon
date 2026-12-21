@@ -10,8 +10,6 @@ var harpoonConfig = {
     liquidInertia: 0.8,
     spawnOffset: 0.55,
     maxFlightTicks: 120,
-    // The exported model is 32 units long (two blocks); keep only its tip inside the hit block.
-    anchorModelLength: 2,
     anchorTipInset: 0.08
   },
   pull: {
@@ -272,13 +270,7 @@ var HarpoonManager = class {
     }
     const location = { ...event.location };
     const rotation = event.projectile.getRotation();
-    const anchorOrigin = subtract(
-      location,
-      scale(
-        getHarpoonDirection(rotation),
-        harpoonConfig.projectile.anchorModelLength - harpoonConfig.projectile.anchorTipInset
-      )
-    );
+    const anchorOrigin = add(location, scale(getHarpoonDirection(rotation), harpoonConfig.projectile.anchorTipInset));
     this.removeProjectile(event.projectile);
     this.projectileOwners.delete(event.projectile.id);
     const anchor = createHarpoonAnchor(event.dimension, anchorOrigin, active.variant.anchorEntityId, rotation);
