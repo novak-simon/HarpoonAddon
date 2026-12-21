@@ -126,7 +126,6 @@ function distance(a, b) {
 }
 
 // ct:/harpoon/Projectile.ts
-import { Direction } from "@minecraft/server";
 function launchHarpoon(player, projectileEntityId) {
   const direction = normalize(player.getViewDirection());
   const spawnLocation = add(player.getHeadLocation(), scale(direction, harpoonConfig.projectile.spawnOffset));
@@ -166,23 +165,16 @@ function orientHarpoon(projectile) {
     y: Math.atan2(-velocity.x, velocity.z) * degrees
   });
 }
-function getBlockFaceNormal(face) {
-  switch (face) {
-    case Direction.Down:
-      return { x: 0, y: -1, z: 0 };
-    case Direction.East:
-      return { x: 1, y: 0, z: 0 };
-    case Direction.North:
-      return { x: 0, y: 0, z: 1 };
-    case Direction.South:
-      return { x: 0, y: 0, z: -1 };
-    case Direction.Up:
-      return { x: 0, y: 1, z: 0 };
-    case Direction.West:
-      return { x: -1, y: 0, z: 0 };
-    default:
-      throw new Error(`Unsupported block face: ${face}.`);
-  }
+function getHarpoonDirection(rotation) {
+  const radians = Math.PI / 180;
+  const pitch = rotation.x * radians;
+  const yaw = rotation.y * radians;
+  const horizontalScale = Math.cos(pitch);
+  return {
+    x: -Math.sin(yaw) * horizontalScale,
+    y: -Math.sin(pitch),
+    z: Math.cos(yaw) * horizontalScale
+  };
 }
 
 // ct:/harpoon/PullMechanic.ts
@@ -281,13 +273,10 @@ var HarpoonManager = class {
       this.removeProjectile(event.projectile);
       return;
     }
-    const blockHit = event.getBlockHit();
-    const surfaceLocation = add(blockHit.block.location, blockHit.faceLocation);
-    const location = add(
-      surfaceLocation,
-      scale(getBlockFaceNormal(blockHit.face), harpoonConfig.projectile.anchorSurfaceOffset)
-    );
     const rotation = event.projectile.getRotation();
+    const hitDirection = normalize(event.hitVector);
+    const offsetDirection = hitDirection.x === 0 && hitDirection.y === 0 && hitDirection.z === 0 ? getHarpoonDirection(rotation) : hitDirection;
+    const location = subtract(event.location, scale(offsetDirection, harpoonConfig.projectile.anchorSurfaceOffset));
     this.removeProjectile(event.projectile);
     this.projectileOwners.delete(event.projectile.id);
     const anchor = createHarpoonAnchor(event.dimension, location, active.variant.anchorEntityId, rotation);

@@ -1,4 +1,4 @@
-import { Dimension, Direction, Entity, Player, Vector2, Vector3 } from "@minecraft/server";
+import { Dimension, Entity, Player, Vector2, Vector3 } from "@minecraft/server";
 import { harpoonConfig } from "../config";
 import { add, normalize, scale } from "../utils/Vector3";
 
@@ -66,23 +66,4 @@ export function getHarpoonDirection(rotation: Vector2): Vector3 {
     y: -Math.sin(pitch),
     z: Math.cos(yaw) * horizontalScale,
   };
-}
-
-export function getBlockFaceNormal(face: Direction): Vector3 {
-  switch (face) {
-    case Direction.Down:
-      return { x: 0, y: -1, z: 0 };
-    case Direction.East:
-      return { x: 1, y: 0, z: 0 };
-    case Direction.North:
-      return { x: 0, y: 0, z: 1 };
-    case Direction.South:
-      return { x: 0, y: 0, z: -1 };
-    case Direction.Up:
-      return { x: 0, y: 1, z: 0 };
-    case Direction.West:
-      return { x: -1, y: 0, z: 0 };
-    default:
-      throw new Error(`Unsupported block face: ${face}.`);
-  }
 }

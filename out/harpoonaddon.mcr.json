@@ -14,10 +14,10 @@
     "entityTypeResourceCount": 14,
     "behaviorPackAnimationCount": 0,
     "behaviorPackAnimationControllerCount": 0,
-    "overallSize": 512565,
+    "overallSize": 510580,
     "fileCounts": 191,
     "folderCounts": 50,
-    "contentSize": 132194,
+    "contentSize": 132193,
     "contentFileCounts": 153,
     "contentFolderCounts": 31,
     "fileCount": 191,
@@ -217,17 +217,17 @@
       },
       "typeScript.size": {
         "instanceCount": 7,
-        "total": 14001,
-        "max": 5879,
+        "total": 13691,
+        "max": 5943,
         "min": 746,
-        "average": 2000
+        "average": 1956
       },
       "typeScript.lines": {
         "instanceCount": 7,
-        "total": 444,
-        "max": 176,
+        "total": 431,
+        "max": 179,
         "min": 19,
-        "average": 63
+        "average": 62
       },
       "resourcePackManifest.size": {
         "instanceCount": 1,
@@ -539,10 +539,10 @@
       },
       "unknown.size": {
         "instanceCount": 1,
-        "total": 3487,
-        "max": 3487,
-        "min": 3487,
-        "average": 3487
+        "total": 3557,
+        "max": 3557,
+        "min": 3557,
+        "average": 3557
       },
       "unknown.lines": {
         "instanceCount": 1,
@@ -985,8 +985,8 @@
     "internalProcessingErrorSummary": "",
     "warningSummary": "",
     "testFailSummary": "",
-    "infoGenerationTime": 805,
-    "endToEndGenerationTime": 914,
+    "infoGenerationTime": 1055,
+    "endToEndGenerationTime": 1197,
     "reds": 24115,
     "summary": {
       "BASEGAMEVER": {
@@ -3406,17 +3406,17 @@
       "fs": {
         "size": {
           "instanceCount": 7,
-          "total": 14001,
-          "max": 5879,
+          "total": 13691,
+          "max": 5943,
           "min": 746,
-          "average": 2000
+          "average": 1956
         },
         "lines": {
           "instanceCount": 7,
-          "total": 444,
-          "max": 176,
+          "total": 431,
+          "max": 179,
           "min": 19,
-          "average": 63
+          "average": 62
         }
       }
     },
@@ -3906,10 +3906,10 @@
       "fs": {
         "size": {
           "instanceCount": 1,
-          "total": 3487,
-          "max": 3487,
-          "min": 3487,
-          "average": 3487
+          "total": 3557,
+          "max": 3557,
+          "min": 3557,
+          "average": 3557
         },
         "lines": {
           "instanceCount": 1,
@@ -3981,7 +3981,7 @@
       "gId": "PACK",
       "gIx": 106,
       "p": "/behavior_packs/novaksim_ha/manifest.json",
-      "d": "2f86287a-6619-41d6-a0ab-6b574236053f|1.0.23"
+      "d": "2f86287a-6619-41d6-a0ab-6b574236053f|1.0.24"
     },
     {
       "iTp": 2,
@@ -4057,7 +4057,7 @@
       "gId": "PACK",
       "gIx": 116,
       "p": "/resource_packs/novaksim_ha/manifest.json",
-      "d": "84ab5bbc-e3b0-4245-8f5e-428a4d2b5cf3|1.0.23"
+      "d": "84ab5bbc-e3b0-4245-8f5e-428a4d2b5cf3|1.0.24"
     },
     {
       "iTp": 2,
@@ -4096,7 +4096,7 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 101,
-      "d": 512565
+      "d": 510580
     },
     {
       "iTp": 7,
@@ -4114,7 +4114,7 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 104,
-      "d": 132194
+      "d": 132193
     },
     {
       "iTp": 7,
