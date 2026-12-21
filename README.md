@@ -50,6 +50,8 @@ Diamond, Iron, Gold, Copper, Stone, and Wooden Harpoons use the same shaped reci
 
 The Blockbench export is `resource_packs/novaksim_ha/models/entity/harpoon.geo.json`. The held-item and in-flight geometry files are derived from it: `harpoon_item.geo.json` uses the 1.16 geometry format for hand-slot binding, with an animation that scales and offsets it for the hand; `harpoon_projectile.geo.json` puts the tip at the origin and aligns its long axis with the projectile's forward axis. If you re-export changed geometry from Blockbench, update those two derived files as well. Tier textures are in `textures/entity/`; hotbar icons are in `textures/items/`.
 
+Item names are localized in `resource_packs/novaksim_ha/texts/`: English is the fallback (`en_US`) and Czech names are used for `cs_CZ`.
+
 ## In-game testing
 
 Export the add-on, then open the generated `.mcaddon` to import it into Minecraft. Create a test world and enable both packs. The current projectile definition does not use `isolated_physics`, the projectile property documented as requiring the **Custom Projectiles** experiment, so leave creator experiments off for this test. All variants are in the creative Equipment category. Use `/give @s novaksim_ha:harpoon_<tier> 1` for the non-diamond variants; the Diamond Harpoon ID is `novaksim_ha:harpoon`.

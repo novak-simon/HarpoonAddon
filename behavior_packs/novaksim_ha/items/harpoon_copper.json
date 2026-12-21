@@ -9,7 +9,7 @@
     },
     "components": {
       "minecraft:display_name": {
-        "value": "item.novaksim_ha:harpoon_copper.name"
+        "value": "item.novaksim_ha:harpoon_copper"
       },
       "minecraft:hand_equipped": true,
       "minecraft:icon": "novaksim_ha:harpoon_copper",

@@ -14,12 +14,12 @@
     "entityTypeResourceCount": 14,
     "behaviorPackAnimationCount": 0,
     "behaviorPackAnimationControllerCount": 0,
-    "overallSize": 649946,
+    "overallSize": 649871,
     "fileCounts": 350,
-    "folderCounts": 76,
-    "contentSize": 264206,
+    "folderCounts": 77,
+    "contentSize": 263778,
     "contentFileCounts": 307,
-    "contentFolderCounts": 57,
+    "contentFolderCounts": 58,
     "fileCount": 350,
     "defaultBehaviorPackUuid": "2f86287a-6619-41d6-a0ab-6b574236053f",
     "defaultIcon": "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",
@@ -241,10 +241,10 @@
       },
       "itemType.size": {
         "instanceCount": 7,
-        "total": 3984,
-        "max": 656,
-        "min": 536,
-        "average": 569
+        "total": 3949,
+        "max": 651,
+        "min": 531,
+        "average": 564
       },
       "itemType.lines": {
         "instanceCount": 7,
@@ -255,10 +255,10 @@
       },
       "animation.size": {
         "instanceCount": 1,
-        "total": 160,
-        "max": 160,
-        "min": 160,
-        "average": 160
+        "total": 162,
+        "max": 162,
+        "min": 162,
+        "average": 162
       },
       "animation.lines": {
         "instanceCount": 1,
@@ -269,10 +269,10 @@
       },
       "entityTypeVisuals/audio.size": {
         "instanceCount": 14,
-        "total": 4536,
-        "max": 334,
-        "min": 318,
-        "average": 324
+        "total": 4571,
+        "max": 335,
+        "min": 322,
+        "average": 327
       },
       "entityTypeVisuals/audio.lines": {
         "instanceCount": 14,
@@ -437,10 +437,10 @@
       },
       "languageTranslations.size": {
         "instanceCount": 2,
-        "total": 688,
-        "max": 350,
-        "min": 338,
-        "average": 344
+        "total": 618,
+        "max": 315,
+        "min": 303,
+        "average": 309
       },
       "languageTranslations.lines": {
         "instanceCount": 2,
@@ -535,17 +535,17 @@
       },
       "unknown.size": {
         "instanceCount": 1,
-        "total": 2991,
-        "max": 2991,
-        "min": 2991,
-        "average": 2991
+        "total": 3110,
+        "max": 3110,
+        "min": 3110,
+        "average": 3110
       },
       "unknown.lines": {
         "instanceCount": 1,
-        "total": 40,
-        "max": 40,
-        "min": 40,
-        "average": 40
+        "total": 41,
+        "max": 41,
+        "min": 41,
+        "average": 41
       },
       "animationCount.resource": {
         "count": 1
@@ -981,9 +981,9 @@
     "internalProcessingErrorSummary": "",
     "warningSummary": "",
     "testFailSummary": "",
-    "infoGenerationTime": 985,
-    "endToEndGenerationTime": 1141,
-    "reds": 20180,
+    "infoGenerationTime": 914,
+    "endToEndGenerationTime": 1045,
+    "reds": 20111,
     "summary": {
       "BASEGAMEVER": {
         "2": {
@@ -4048,10 +4048,10 @@
       "fs": {
         "size": {
           "instanceCount": 7,
-          "total": 3984,
-          "max": 656,
-          "min": 536,
-          "average": 569
+          "total": 3949,
+          "max": 651,
+          "min": 531,
+          "average": 564
         },
         "lines": {
           "instanceCount": 7,
@@ -4069,10 +4069,10 @@
       "fs": {
         "size": {
           "instanceCount": 1,
-          "total": 160,
-          "max": 160,
-          "min": 160,
-          "average": 160
+          "total": 162,
+          "max": 162,
+          "min": 162,
+          "average": 162
         },
         "lines": {
           "instanceCount": 1,
@@ -4090,10 +4090,10 @@
       "fs": {
         "size": {
           "instanceCount": 14,
-          "total": 4536,
-          "max": 334,
-          "min": 318,
-          "average": 324
+          "total": 4571,
+          "max": 335,
+          "min": 322,
+          "average": 327
         },
         "lines": {
           "instanceCount": 14,
@@ -4342,10 +4342,10 @@
       "fs": {
         "size": {
           "instanceCount": 2,
-          "total": 688,
-          "max": 350,
-          "min": 338,
-          "average": 344
+          "total": 618,
+          "max": 315,
+          "min": 303,
+          "average": 309
         },
         "lines": {
           "instanceCount": 2,
@@ -4506,17 +4506,17 @@
       "fs": {
         "size": {
           "instanceCount": 1,
-          "total": 2991,
-          "max": 2991,
-          "min": 2991,
-          "average": 2991
+          "total": 3110,
+          "max": 3110,
+          "min": 3110,
+          "average": 3110
         },
         "lines": {
           "instanceCount": 1,
-          "total": 40,
-          "max": 40,
-          "min": 40,
-          "average": 40
+          "total": 41,
+          "max": 41,
+          "min": 41,
+          "average": 41
         }
       }
     },
@@ -4581,7 +4581,7 @@
       "gId": "PACK",
       "gIx": 106,
       "p": "/behavior_packs/novaksim_ha/manifest.json",
-      "d": "2f86287a-6619-41d6-a0ab-6b574236053f|1.0.17"
+      "d": "2f86287a-6619-41d6-a0ab-6b574236053f|1.0.18"
     },
     {
       "iTp": 2,
@@ -4657,7 +4657,7 @@
       "gId": "PACK",
       "gIx": 116,
       "p": "/resource_packs/novaksim_ha/manifest.json",
-      "d": "84ab5bbc-e3b0-4245-8f5e-428a4d2b5cf3|1.0.17"
+      "d": "84ab5bbc-e3b0-4245-8f5e-428a4d2b5cf3|1.0.18"
     },
     {
       "iTp": 2,
@@ -4696,7 +4696,7 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 101,
-      "d": 649946
+      "d": 649871
     },
     {
       "iTp": 7,
@@ -4708,13 +4708,13 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 103,
-      "d": 76
+      "d": 77
     },
     {
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 104,
-      "d": 264206
+      "d": 263778
     },
     {
       "iTp": 7,
@@ -4726,7 +4726,7 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 106,
-      "d": 57
+      "d": 58
     },
     {
       "iTp": 1,
