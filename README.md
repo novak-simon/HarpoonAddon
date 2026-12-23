@@ -53,6 +53,10 @@ Diamond, Iron, Gold, Copper, Stone, and Wooden Harpoons use the same shaped reci
 
 The Blockbench export is `resource_packs/novaksim_ha/models/entity/harpoon.geo.json`. The held-item and in-flight geometry files are derived from it: `harpoon_item.geo.json` uses the 1.16 geometry format for hand-slot binding, with an animation that scales and offsets it for the hand; `harpoon_projectile.geo.json` puts the tip at the origin and aligns its long axis with the projectile's forward axis. If you re-export changed geometry from Blockbench, update those two derived files as well. Tier textures are in `textures/entity/`; hotbar icons are in `textures/items/`.
 
+## Custom sounds
+
+Put the three sound assets in `resource_packs/novaksim_ha/sounds/` as `harpoon_throw.ogg`, `harpoon_attach.ogg`, and `harpoon_pull.ogg`. Bedrock resource packs use OGG audio for custom sounds, so convert the supplied MP3 files to OGG before adding them. The sound definitions are in `resource_packs/novaksim_ha/sounds/sound_definitions.json`; throw plays when launched, attach plays on a block hit, and pull loops only while winching, stopping when the pull ends or is cancelled.
+
 The anchor tip uses the projectile's world-space hit location, offset outward along its incoming path to avoid clipping into solid blocks. The distance is configurable in `scripts/config.ts`.
 
 Item names are localized in `resource_packs/novaksim_ha/texts/`: English is the fallback (`en_US`) and Czech names are used for `cs_CZ`.

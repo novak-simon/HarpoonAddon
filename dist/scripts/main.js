@@ -239,6 +239,9 @@ function renderRope(dimension, start, end) {
 }
 
 // ct:/harpoon/HarpoonManager.ts
+var HARPOON_THROW_SOUND = "novaksim_ha.harpoon_throw";
+var HARPOON_ATTACH_SOUND = "novaksim_ha.harpoon_attach";
+var HARPOON_PULL_SOUND = "novaksim_ha.harpoon_pull";
 var HarpoonManager = class {
   activeHarpoons = /* @__PURE__ */ new Map();
   projectileOwners = /* @__PURE__ */ new Map();
@@ -288,6 +291,7 @@ var HarpoonManager = class {
       dimensionId: event.dimension.id,
       variant: active.variant
     });
+    event.dimension.playSound(HARPOON_ATTACH_SOUND, location);
   }
   handleEntityHit(event) {
     const ownerId = this.projectileOwners.get(event.projectile.id);
@@ -325,7 +329,7 @@ var HarpoonManager = class {
           this.finish(ownerId, active);
         }
       } else if (!active.anchor.isValid) {
-        this.activeHarpoons.delete(ownerId);
+        this.finish(ownerId, active);
       } else {
         if (active.phase === "PULLING" && applyPull(
           active.player,
@@ -354,6 +358,7 @@ var HarpoonManager = class {
       startedAtTick: system.currentTick
     });
     this.projectileOwners.set(projectile.id, player.id);
+    player.dimension.playSound(HARPOON_THROW_SOUND, projectile.location);
   }
   damageItemOnThrow(player, itemId, slotIndex) {
     const inventory = player.getComponent(EntityComponentTypes.Inventory);
@@ -378,18 +383,25 @@ var HarpoonManager = class {
     container.setItem(slotIndex, itemStack);
   }
   startPulling(ownerId, active) {
+    const pullSound = active.player.playSound(HARPOON_PULL_SOUND, { loopCount: -1 });
     this.activeHarpoons.set(ownerId, {
       ...active,
       phase: "PULLING",
-      startedAtTick: system.currentTick
+      startedAtTick: system.currentTick,
+      pullSound
     });
   }
   finish(ownerId, active) {
     if (active.phase === "FLYING") {
       this.projectileOwners.delete(active.projectile.id);
       this.removeProjectile(active.projectile);
-    } else if (active.anchor.isValid) {
-      active.anchor.remove();
+    } else {
+      if (active.phase === "PULLING") {
+        active.pullSound.stop();
+      }
+      if (active.anchor.isValid) {
+        active.anchor.remove();
+      }
     }
     this.activeHarpoons.delete(ownerId);
   }

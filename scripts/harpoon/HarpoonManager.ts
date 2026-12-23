@@ -7,6 +7,7 @@ import {
   Player,
   ProjectileHitBlockAfterEvent,
   ProjectileHitEntityAfterEvent,
+  SoundInstance,
   system,
   Vector3,
 } from "@minecraft/server";
@@ -16,6 +17,10 @@ import { distance, normalize, scale, subtract } from "../utils/Vector3";
 import { createHarpoonAnchor, getHarpoonDirection, launchHarpoon, orientHarpoon } from "./Projectile";
 import { applyPull } from "./PullMechanic";
 import { getRopeOrigin, renderRope } from "./RopeRenderer";
+
+const HARPOON_THROW_SOUND = "novaksim_ha.harpoon_throw";
+const HARPOON_ATTACH_SOUND = "novaksim_ha.harpoon_attach";
+const HARPOON_PULL_SOUND = "novaksim_ha.harpoon_pull";
 
 type FlyingHarpoon = {
   phase: "FLYING";
@@ -42,6 +47,7 @@ type AttachedHarpoon = HarpoonConnection & {
 type PullingHarpoon = HarpoonConnection & {
   phase: "PULLING";
   startedAtTick: number;
+  pullSound: SoundInstance;
 };
 
 type ActiveHarpoon = FlyingHarpoon | AttachedHarpoon | PullingHarpoon;
@@ -107,6 +113,7 @@ export class HarpoonManager {
       dimensionId: event.dimension.id,
       variant: active.variant,
     });
+    event.dimension.playSound(HARPOON_ATTACH_SOUND, location);
   }
 
   handleEntityHit(event: ProjectileHitEntityAfterEvent): void {
@@ -158,7 +165,7 @@ export class HarpoonManager {
           this.finish(ownerId, active);
         }
       } else if (!active.anchor.isValid) {
-        this.activeHarpoons.delete(ownerId);
+        this.finish(ownerId, active);
       } else {
         if (
           active.phase === "PULLING" &&
@@ -193,6 +200,7 @@ export class HarpoonManager {
       startedAtTick: system.currentTick,
     });
     this.projectileOwners.set(projectile.id, player.id);
+    player.dimension.playSound(HARPOON_THROW_SOUND, projectile.location);
   }
 
   private damageItemOnThrow(player: Player, itemId: string, slotIndex: number): void {
@@ -225,10 +233,13 @@ export class HarpoonManager {
   }
 
   private startPulling(ownerId: string, active: AttachedHarpoon): void {
+    const pullSound = active.player.playSound(HARPOON_PULL_SOUND, { loopCount: -1 });
+
     this.activeHarpoons.set(ownerId, {
       ...active,
       phase: "PULLING",
       startedAtTick: system.currentTick,
+      pullSound,
     });
   }
 
@@ -236,8 +247,14 @@ export class HarpoonManager {
     if (active.phase === "FLYING") {
       this.projectileOwners.delete(active.projectile.id);
       this.removeProjectile(active.projectile);
-    } else if (active.anchor.isValid) {
-      active.anchor.remove();
+    } else {
+      if (active.phase === "PULLING") {
+        active.pullSound.stop();
+      }
+
+      if (active.anchor.isValid) {
+        active.anchor.remove();
+      }
     }
 
     this.activeHarpoons.delete(ownerId);

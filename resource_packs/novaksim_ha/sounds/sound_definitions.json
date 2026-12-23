@@ -1,0 +1,23 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "novaksim_ha.harpoon_throw": {
+      "category": "player",
+      "sounds": [
+        "sounds/harpoon_throw"
+      ]
+    },
+    "novaksim_ha.harpoon_attach": {
+      "category": "player",
+      "sounds": [
+        "sounds/harpoon_attach"
+      ]
+    },
+    "novaksim_ha.harpoon_pull": {
+      "category": "player",
+      "sounds": [
+        "sounds/harpoon_pull"
+      ]
+    }
+  }
+}
