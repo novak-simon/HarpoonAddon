@@ -1,4 +1,4 @@
-# Harpoon Add-on Prototype
+# Harpoon Add-on
 
 A Minecraft Bedrock add-on prototype built with TypeScript and the stable Script API.
 
