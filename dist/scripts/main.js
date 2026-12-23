@@ -22,9 +22,9 @@ var harpoonConfig = {
   },
   rope: {
     particleId: "novaksim_ha:rope",
-    maximumPoints: 48,
+    maximumPoints: 144,
     updateIntervalTicks: 4,
-    spacing: 0.75
+    spacing: 0.25
   }
 };
 var harpoonVariants = [
@@ -246,7 +246,7 @@ var PULL_SOUND_INTERVAL_TICKS = 8;
 function playPullSoundAtPlayer(player) {
   player.playSound(HARPOON_PULL_SOUND, {
     location: { ...player.location },
-    volume: 1.25
+    volume: 3
   });
 }
 var HarpoonManager = class {

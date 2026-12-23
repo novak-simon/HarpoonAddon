@@ -25,7 +25,7 @@ const PULL_SOUND_INTERVAL_TICKS = 8;
 function playPullSoundAtPlayer(player: Player): void {
   player.playSound(HARPOON_PULL_SOUND, {
     location: { ...player.location },
-    volume: 1.25,
+    volume: 3,
   });
 }
 
