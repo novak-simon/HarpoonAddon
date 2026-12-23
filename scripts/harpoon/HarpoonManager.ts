@@ -7,7 +7,6 @@ import {
   Player,
   ProjectileHitBlockAfterEvent,
   ProjectileHitEntityAfterEvent,
-  SoundInstance,
   system,
   Vector3,
 } from "@minecraft/server";
@@ -21,6 +20,14 @@ import { getRopeOrigin, renderRope } from "./RopeRenderer";
 const HARPOON_THROW_SOUND = "novaksim_ha.harpoon_throw";
 const HARPOON_ATTACH_SOUND = "novaksim_ha.harpoon_attach";
 const HARPOON_PULL_SOUND = "novaksim_ha.harpoon_pull";
+const PULL_SOUND_INTERVAL_TICKS = 8;
+
+function playPullSoundAtPlayer(player: Player): void {
+  player.playSound(HARPOON_PULL_SOUND, {
+    location: { ...player.location },
+    volume: 1.25,
+  });
+}
 
 type FlyingHarpoon = {
   phase: "FLYING";
@@ -47,7 +54,7 @@ type AttachedHarpoon = HarpoonConnection & {
 type PullingHarpoon = HarpoonConnection & {
   phase: "PULLING";
   startedAtTick: number;
-  pullSoundAtPlayer: SoundInstance;
+  nextPullSoundTick: number;
 };
 
 type ActiveHarpoon = FlyingHarpoon | AttachedHarpoon | PullingHarpoon;
@@ -181,6 +188,11 @@ export class HarpoonManager {
           continue;
         }
 
+        if (active.phase === "PULLING" && system.currentTick >= active.nextPullSoundTick) {
+          playPullSoundAtPlayer(active.player);
+          active.nextPullSoundTick = system.currentTick + PULL_SOUND_INTERVAL_TICKS;
+        }
+
         if (system.currentTick % harpoonConfig.rope.updateIntervalTicks === 0) {
           renderRope(active.player.dimension, getRopeOrigin(active.player), active.location);
         }
@@ -234,13 +246,13 @@ export class HarpoonManager {
   }
 
   private startPulling(ownerId: string, active: AttachedHarpoon): void {
-    const pullSoundAtPlayer = active.player.playSound(HARPOON_PULL_SOUND, { loopCount: -1, volume: 1.25 });
+    playPullSoundAtPlayer(active.player);
 
     this.activeHarpoons.set(ownerId, {
       ...active,
       phase: "PULLING",
       startedAtTick: system.currentTick,
-      pullSoundAtPlayer,
+      nextPullSoundTick: system.currentTick + PULL_SOUND_INTERVAL_TICKS,
     });
   }
 
@@ -249,10 +261,6 @@ export class HarpoonManager {
       this.projectileOwners.delete(active.projectile.id);
       this.removeProjectile(active.projectile);
     } else {
-      if (active.phase === "PULLING") {
-        active.pullSoundAtPlayer.stop();
-      }
-
       if (active.anchor.isValid) {
         active.anchor.remove();
       }

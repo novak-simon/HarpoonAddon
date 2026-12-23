@@ -55,7 +55,7 @@ The Blockbench export is `resource_packs/novaksim_ha/models/entity/harpoon.geo.j
 
 ## Custom sounds
 
-Put the three sound assets in `resource_packs/novaksim_ha/sounds/` as `harpoon_throw.ogg`, `harpoon_attach.ogg`, and `harpoon_pull.ogg`. Bedrock resource packs use OGG audio for custom sounds, so convert the supplied MP3 files to OGG before adding them. The sound definitions are in `resource_packs/novaksim_ha/sounds/sound_definitions.json`; throw plays when launched, attach plays at the impact point and for the harpoon user, and pull loops for the player until the pull ends or is cancelled.
+Put the three sound assets in `resource_packs/novaksim_ha/sounds/` as `harpoon_throw.ogg`, `harpoon_attach.ogg`, and `harpoon_pull.ogg`. Bedrock resource packs use OGG audio for custom sounds, so convert the supplied MP3 files to OGG before adding them. The sound definitions are in `resource_packs/novaksim_ha/sounds/sound_definitions.json`; throw plays when launched, attach plays at the impact point and for the harpoon user, and the short pull sound repeats at the player's current position until the pull ends or is cancelled.
 
 The anchor tip uses the projectile's world-space hit location, offset outward along its incoming path to avoid clipping into solid blocks. The distance is configurable in `scripts/config.ts`.
 
