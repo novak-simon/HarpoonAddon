@@ -14,10 +14,10 @@
     "entityTypeResourceCount": 14,
     "behaviorPackAnimationCount": 0,
     "behaviorPackAnimationControllerCount": 0,
-    "overallSize": 582549,
+    "overallSize": 582475,
     "fileCounts": 199,
     "folderCounts": 52,
-    "contentSize": 196475,
+    "contentSize": 196455,
     "contentFileCounts": 161,
     "contentFolderCounts": 33,
     "fileCount": 199,
@@ -27,13 +27,13 @@
     "minBehaviorPackMinEngineVersionString": "1.26.70",
     "minBehaviorPackMinEngineVersion": 11026070,
     "defaultBehaviorPackName": "Harpoon Add-on Behavior Pack",
-    "defaultBehaviorPackDescription": "Scripted behavior for the Harpoon Add-on Prototype",
+    "defaultBehaviorPackDescription": "Scripted behavior for the Harpoon Add-on",
     "defaultResourcePackUuid": "84ab5bbc-e3b0-4245-8f5e-428a4d2b5cf3",
     "defaultResourcePackMinEngineVersion": "1.26.70",
     "minResourcePackMinEngineVersionString": "1.26.70",
     "minResourcePackMinEngineVersion": 11026070,
     "defaultResourcePackName": "Harpoon Add-on Resource Pack",
-    "defaultResourcePackDescription": "Resources for the Harpoon Add-on Prototype",
+    "defaultResourcePackDescription": "Resources for the Harpoon Add-on",
     "subpackCount": 0,
     "entityTypeComponents": [
       "minecraftCollisionBox",
@@ -191,10 +191,10 @@
       },
       "behaviorPackManifest.size": {
         "instanceCount": 1,
-        "total": 595,
-        "max": 595,
-        "min": 595,
-        "average": 595
+        "total": 586,
+        "max": 586,
+        "min": 586,
+        "average": 586
       },
       "behaviorPackManifest.lines": {
         "instanceCount": 1,
@@ -233,10 +233,10 @@
       },
       "resourcePackManifest.size": {
         "instanceCount": 1,
-        "total": 506,
-        "max": 506,
-        "min": 506,
-        "average": 506
+        "total": 497,
+        "max": 497,
+        "min": 497,
+        "average": 497
       },
       "resourcePackManifest.lines": {
         "instanceCount": 1,
@@ -387,10 +387,10 @@
       },
       "NPMPackageDefinition.size": {
         "instanceCount": 1,
-        "total": 1023,
-        "max": 1023,
-        "min": 1023,
-        "average": 1023
+        "total": 996,
+        "max": 996,
+        "min": 996,
+        "average": 996
       },
       "NPMPackageDefinition.lines": {
         "instanceCount": 1,
@@ -562,10 +562,10 @@
       },
       "unknown.size": {
         "instanceCount": 1,
-        "total": 4032,
-        "max": 4032,
-        "min": 4032,
-        "average": 4032
+        "total": 4023,
+        "max": 4023,
+        "min": 4023,
+        "average": 4023
       },
       "unknown.lines": {
         "instanceCount": 1,
@@ -1008,8 +1008,8 @@
     "internalProcessingErrorSummary": "",
     "warningSummary": "",
     "testFailSummary": "",
-    "infoGenerationTime": 972,
-    "endToEndGenerationTime": 1091,
+    "infoGenerationTime": 641,
+    "endToEndGenerationTime": 746,
     "reds": 24115,
     "summary": {
       "BASEGAMEVER": {
@@ -3432,10 +3432,10 @@
       "fs": {
         "size": {
           "instanceCount": 1,
-          "total": 595,
-          "max": 595,
-          "min": 595,
-          "average": 595
+          "total": 586,
+          "max": 586,
+          "min": 586,
+          "average": 586
         },
         "lines": {
           "instanceCount": 1,
@@ -3495,10 +3495,10 @@
       "fs": {
         "size": {
           "instanceCount": 1,
-          "total": 506,
-          "max": 506,
-          "min": 506,
-          "average": 506
+          "total": 497,
+          "max": 497,
+          "min": 497,
+          "average": 497
         },
         "lines": {
           "instanceCount": 1,
@@ -3726,10 +3726,10 @@
       "fs": {
         "size": {
           "instanceCount": 1,
-          "total": 1023,
-          "max": 1023,
-          "min": 1023,
-          "average": 1023
+          "total": 996,
+          "max": 996,
+          "min": 996,
+          "average": 996
         },
         "lines": {
           "instanceCount": 1,
@@ -4009,10 +4009,10 @@
       "fs": {
         "size": {
           "instanceCount": 1,
-          "total": 4032,
-          "max": 4032,
-          "min": 4032,
-          "average": 4032
+          "total": 4023,
+          "max": 4023,
+          "min": 4023,
+          "average": 4023
         },
         "lines": {
           "instanceCount": 1,
@@ -4077,7 +4077,7 @@
       "gId": "PACK",
       "gIx": 105,
       "p": "/behavior_packs/novaksim_ha/manifest.json",
-      "d": "Scripted behavior for the Harpoon Add-on Prototype"
+      "d": "Scripted behavior for the Harpoon Add-on"
     },
     {
       "iTp": 2,
@@ -4153,7 +4153,7 @@
       "gId": "PACK",
       "gIx": 115,
       "p": "/resource_packs/novaksim_ha/manifest.json",
-      "d": "Resources for the Harpoon Add-on Prototype"
+      "d": "Resources for the Harpoon Add-on"
     },
     {
       "iTp": 2,
@@ -4199,7 +4199,7 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 101,
-      "d": 582549
+      "d": 582475
     },
     {
       "iTp": 7,
@@ -4217,7 +4217,7 @@
       "iTp": 7,
       "gId": "PACKSIZE",
       "gIx": 104,
-      "d": 196475
+      "d": 196455
     },
     {
       "iTp": 7,
