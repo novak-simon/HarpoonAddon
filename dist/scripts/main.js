@@ -1,7 +1,7 @@
-// scripts/main.ts
+// ct:/main.ts
 import { system as system2, world } from "@minecraft/server";
 
-// scripts/config.ts
+// ct:/config.ts
 var harpoonConfig = {
   projectile: {
     launchSpeed: 1.8,
@@ -82,14 +82,14 @@ function getHarpoonVariant(itemId) {
   return harpoonVariants.find((variant) => variant.itemId === itemId);
 }
 
-// scripts/harpoon/HarpoonManager.ts
+// ct:/harpoon/HarpoonManager.ts
 import {
   EntityComponentTypes,
   ItemComponentTypes,
   system
 } from "@minecraft/server";
 
-// scripts/utils/Vector3.ts
+// ct:/utils/Vector3.ts
 function add(a, b) {
   return {
     x: a.x + b.x,
@@ -125,7 +125,7 @@ function distance(a, b) {
   return magnitude(subtract(a, b));
 }
 
-// scripts/harpoon/Projectile.ts
+// ct:/harpoon/Projectile.ts
 function launchHarpoon(player, projectileEntityId) {
   const direction = normalize(player.getViewDirection());
   const spawnLocation = add(player.getHeadLocation(), scale(direction, harpoonConfig.projectile.spawnOffset));
@@ -177,7 +177,7 @@ function getHarpoonDirection(rotation) {
   };
 }
 
-// scripts/harpoon/PullMechanic.ts
+// ct:/harpoon/PullMechanic.ts
 function applyPull(player, target, elapsedTicks, maximumVelocity) {
   const playerOrigin = {
     x: player.location.x,
@@ -217,7 +217,7 @@ function applyPull(player, target, elapsedTicks, maximumVelocity) {
   return false;
 }
 
-// scripts/harpoon/RopeRenderer.ts
+// ct:/harpoon/RopeRenderer.ts
 function getRopeOrigin(player) {
   return {
     x: player.location.x,
@@ -238,7 +238,7 @@ function renderRope(dimension, start, end) {
   }
 }
 
-// scripts/harpoon/HarpoonManager.ts
+// ct:/harpoon/HarpoonManager.ts
 var HARPOON_THROW_SOUND = "novaksim_ha.harpoon_throw";
 var HARPOON_ATTACH_SOUND = "novaksim_ha.harpoon_attach";
 var HARPOON_PULL_SOUND = "novaksim_ha.harpoon_pull";
@@ -250,10 +250,8 @@ function playPullSoundAtPlayer(player) {
   });
 }
 var HarpoonManager = class {
-  constructor() {
-    this.activeHarpoons = /* @__PURE__ */ new Map();
-    this.projectileOwners = /* @__PURE__ */ new Map();
-  }
+  activeHarpoons = /* @__PURE__ */ new Map();
+  projectileOwners = /* @__PURE__ */ new Map();
   handleUse(player, variant, selectedSlotIndex) {
     const active = this.activeHarpoons.get(player.id);
     if (!active) {
@@ -423,7 +421,7 @@ var HarpoonManager = class {
   }
 };
 
-// scripts/main.ts
+// ct:/main.ts
 var harpoonManager = new HarpoonManager();
 world.beforeEvents.itemUse.subscribe((event) => {
   const variant = getHarpoonVariant(event.itemStack.typeId);
@@ -452,5 +450,3 @@ world.afterEvents.entityDie.subscribe((event) => {
   harpoonManager.handlePlayerDeath(event.deadEntity);
 });
 system2.runInterval(() => harpoonManager.tick(), 1);
-
-//# sourceMappingURL=../debug/main.js.map
