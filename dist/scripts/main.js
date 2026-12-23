@@ -291,7 +291,8 @@ var HarpoonManager = class {
       dimensionId: event.dimension.id,
       variant: active.variant
     });
-    event.dimension.playSound(HARPOON_ATTACH_SOUND, location);
+    event.dimension.playSound(HARPOON_ATTACH_SOUND, location, { volume: 2 });
+    active.player.playSound(HARPOON_ATTACH_SOUND, { volume: 2 });
   }
   handleEntityHit(event) {
     const ownerId = this.projectileOwners.get(event.projectile.id);
@@ -383,12 +384,12 @@ var HarpoonManager = class {
     container.setItem(slotIndex, itemStack);
   }
   startPulling(ownerId, active) {
-    const pullSound = active.player.playSound(HARPOON_PULL_SOUND, { loopCount: -1 });
+    const pullSoundAtPlayer = active.player.playSound(HARPOON_PULL_SOUND, { loopCount: -1, volume: 1.25 });
     this.activeHarpoons.set(ownerId, {
       ...active,
       phase: "PULLING",
       startedAtTick: system.currentTick,
-      pullSound
+      pullSoundAtPlayer
     });
   }
   finish(ownerId, active) {
@@ -397,7 +398,7 @@ var HarpoonManager = class {
       this.removeProjectile(active.projectile);
     } else {
       if (active.phase === "PULLING") {
-        active.pullSound.stop();
+        active.pullSoundAtPlayer.stop();
       }
       if (active.anchor.isValid) {
         active.anchor.remove();

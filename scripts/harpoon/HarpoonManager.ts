@@ -47,7 +47,7 @@ type AttachedHarpoon = HarpoonConnection & {
 type PullingHarpoon = HarpoonConnection & {
   phase: "PULLING";
   startedAtTick: number;
-  pullSound: SoundInstance;
+  pullSoundAtPlayer: SoundInstance;
 };
 
 type ActiveHarpoon = FlyingHarpoon | AttachedHarpoon | PullingHarpoon;
@@ -113,7 +113,8 @@ export class HarpoonManager {
       dimensionId: event.dimension.id,
       variant: active.variant,
     });
-    event.dimension.playSound(HARPOON_ATTACH_SOUND, location);
+    event.dimension.playSound(HARPOON_ATTACH_SOUND, location, { volume: 2 });
+    active.player.playSound(HARPOON_ATTACH_SOUND, { volume: 2 });
   }
 
   handleEntityHit(event: ProjectileHitEntityAfterEvent): void {
@@ -233,13 +234,13 @@ export class HarpoonManager {
   }
 
   private startPulling(ownerId: string, active: AttachedHarpoon): void {
-    const pullSound = active.player.playSound(HARPOON_PULL_SOUND, { loopCount: -1 });
+    const pullSoundAtPlayer = active.player.playSound(HARPOON_PULL_SOUND, { loopCount: -1, volume: 1.25 });
 
     this.activeHarpoons.set(ownerId, {
       ...active,
       phase: "PULLING",
       startedAtTick: system.currentTick,
-      pullSound,
+      pullSoundAtPlayer,
     });
   }
 
@@ -249,7 +250,7 @@ export class HarpoonManager {
       this.removeProjectile(active.projectile);
     } else {
       if (active.phase === "PULLING") {
-        active.pullSound.stop();
+        active.pullSoundAtPlayer.stop();
       }
 
       if (active.anchor.isValid) {
